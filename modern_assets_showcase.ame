@@ -1,0 +1,93 @@
+// Showcase for AmeKit's modern dialogs, toasts, shortcuts, sidebar tree, and diff pills.
+
+app AmeKitModernAssetsShowcase {
+  window {
+    title: "AmeKit Modern Assets Showcase"
+    size: 920, 700
+    min_size: 480, 360
+  }
+  theme {
+    mode: dark;
+    background: "#0d1116";
+    surface: "#1a1e25";
+    surface_border: "#252a33";
+    text: "#e6e8ec";
+    secondary_text: "#9ba1a9";
+    placeholder_text: "#6d6f75";
+    input_background: "#161a20";
+    input_border: "#2a2f38";
+    accent: "#6d6f75";
+    panel_radius: 10;
+    control_radius: 6;
+    input_radius: 6;
+    body_font_size: 13;
+    title_font_size: 16;
+    caption_font_size: 11;
+  }
+
+  bind tab_idx: Int = 0;
+
+  action on_dismiss {}
+  action on_retry {}
+  action on_cancel {}
+  action on_confirm {}
+  action on_reset {}
+  action on_nav {}
+  action on_tab_0 { tab_idx = 0; }
+  action on_tab_1 { tab_idx = 1; }
+  action on_tab_2 { tab_idx = 2; }
+
+  import "components/layout.ame";
+  import "components/dialogs.ame";
+  import "components/sidebar.ame";
+
+  view {
+    Padding(18) {
+      HStack(spacing: 16, align_items: start) {
+        // Left sidebar column
+        VStack(spacing: 4) {
+          SidebarSectionHeader(title: "ライブラリ")
+          SidebarTreeRow(label: "すべて", count_text: "48", active: true, on_open: on_nav)
+          SidebarTreeRow(label: "お気に入り", count_text: "12", active: false, on_open: on_nav)
+          SidebarTreeRow(label: "最近の項目", count_text: "6", active: false, on_open: on_nav)
+          SidebarSectionHeader(title: "ワークスペース")
+          SidebarTreeRow(label: "設定", count_text: "", active: false, on_open: on_nav)
+          SidebarTreeRow(label: "ショートカット", count_text: "", active: false, on_open: on_nav)
+        }.frame(width: 210)
+
+        // Right main showcase column
+        Grow(1) {
+          VStack(spacing: 12) {
+            HStack(spacing: 10, align_items: center) {
+              FilterTabStrip(active_idx: tab_idx, first: "すべて", second: "変更あり", third: "完了", on_first: on_tab_0, on_second: on_tab_1, on_third: on_tab_2)
+              Spacer
+              DiffSummaryPill(added: "+42", removed: "-18")
+            }
+
+            ToastNotice(status_label: "保存しました", message: "設定をワークスペースへ反映済み", on_dismiss: on_dismiss)
+            ToastErrorNotice(status_label: "接続失敗", message: "タイムアウトしました", retry_label: "再試行", on_retry: on_retry)
+
+            InlineKeyValueCard(k1: "テーマ", v1: "Obsidian Dark", k2: "フォントスケール", v2: "13px / Medium")
+
+            HStack(spacing: 12, align_items: start) {
+              Grow(1) {
+                ConfirmSheetCard(title: "変更を破棄しますか？", body: "未保存の編集内容は元に戻せません。", cancel_label: "キャンセル", confirm_label: "破棄する", on_cancel: on_cancel, on_confirm: on_confirm)
+              }
+              Grow(1) {
+                EmptyFilterCard(title: "該当なし", hint: "条件を変えて再検索してください", action_label: "条件をクリア", on_action: on_reset)
+              }
+            }
+
+            Surface(padding: 12, spacing: 6, radius: 10, border: false, background: "#1a1e25") {
+              VStack(spacing: 6) {
+                ShortcutCheatRow(label: "コマンドパレットを開く", keys: "Ctrl+K")
+                ShortcutCheatRow(label: "現在のファイルを保存", keys: "Ctrl+S")
+                ShortcutCheatRow(label: "サイドバーを表示 / 非表示", keys: "Ctrl+B")
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

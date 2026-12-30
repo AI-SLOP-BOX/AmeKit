@@ -1,0 +1,12 @@
+[package]
+name = "ame-kit"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Reusable AmeUI components for Rust hosts"
+publish = false
+
+[dependencies]
+ame-ui = { path = "../../AmeUI" }
+
+libc = "0.2"

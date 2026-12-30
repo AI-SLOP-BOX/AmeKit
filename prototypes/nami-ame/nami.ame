@@ -1,0 +1,782 @@
+// Nami mobile browser chrome (AmeUI dogfooding target).
+app Nami {
+  window { title: "Nami" size: 390, 844 min_size: 320, 560 }
+  theme light;
+
+  bind url: String = "";
+  bind active_tab_title: String = "Nami Home";
+  bind show_home: Bool = true;
+  bind show_tabs: Bool = false;
+  bind show_menu: Bool = false;
+  bind show_history: Bool = false;
+  bind show_settings: Bool = false;
+  bind show_downloads: Bool = false;
+  bind show_bookmarks: Bool = false;
+  bind show_glance: Bool = false;
+  bind show_extensions: Bool = false;
+  bind show_extension_popup: Bool = false;
+  bind show_permissions: Bool = false;
+  bind show_clear_data: Bool = false;
+  bind show_recently_closed: Bool = false;
+  bind show_search_engines: Bool = false;
+  bind show_passwords: Bool = false;
+  bind show_reading_list: Bool = false;
+  bind show_about: Bool = false;
+  bind show_archive: Bool = false;
+  bind show_site_info: Bool = false;
+  bind show_security: Bool = false;
+  bind show_find: Bool = false;
+  bind find_query: String = "";
+  bind tab_query: String = "";
+  bind page_zoom: String = "100%";
+  bind private_mode: Bool = false;
+  bind reader_mode: Bool = false;
+  bind desktop_site: Bool = false;
+  bind split_view: Bool = false;
+  bind background_audio: Bool = true;
+  bind doh_provider: String = "システム";
+  bind address_bar_mode: String = "独自";
+  bind toolbar_side: String = "右寄せ";
+  bind block_trackers: Bool = true;
+  bind block_cookies: Bool = true;
+  bind block_autoplay: Bool = true;
+  bind block_app_redirects: Bool = true;
+  bind archive_after: String = "24時間";
+  bind workspace: String = "個人";
+  bind search_engine: String = "DuckDuckGo";
+  bind translation_engine: String = "PLaMo (GGUF)";
+  bind sync_status: String = "未接続";
+  bind status_text: String = "Ready";
+
+  action go_home;
+  action navigate_url;
+  action go_back;
+  action go_forward;
+  action open_tabs;
+  action close_tabs;
+  action open_menu;
+  action close_menu;
+  action open_history;
+  action close_history;
+  action open_settings;
+  action close_settings;
+  action open_downloads;
+  action close_downloads;
+  action open_download_file;
+  action toggle_tab_mute;
+  action open_qr;
+  action open_bookmarks;
+  action close_bookmarks;
+  action open_glance;
+  action expand_glance;
+  action close_glance;
+  action open_extensions;
+  action close_extensions;
+  action open_extension_popup;
+  action close_extension_popup;
+  action open_permissions;
+  action close_permissions;
+  action open_clear_data;
+  action close_clear_data;
+  action clear_data_now;
+  action open_recently_closed;
+  action close_recently_closed;
+  action restore_closed_tab;
+  action open_search_engines;
+  action close_search_engines;
+  action select_search_engine;
+  action open_passwords;
+  action close_passwords;
+  action open_reading_list;
+  action close_reading_list;
+  action open_about;
+  action close_about;
+  action open_archive;
+  action close_archive;
+  action restore_archived_tab;
+  action open_site_info;
+  action close_site_info;
+  action open_security;
+  action close_security;
+  action toggle_expose_a11y_tree;
+  action toggle_block_screen_capture;
+  action toggle_https_only;
+  action toggle_allow_extensions;
+  action toggle_allow_user_chrome;
+  action cycle_doh_provider;
+  action toggle_address_bar_mode;
+  action apply_hardened_preset;
+  action save_pdf;
+  action add_to_home;
+  action zoom_out;
+  action zoom_in;
+  action toggle_desktop_site;
+  action toggle_split_view;
+  action toggle_pip;
+  action toggle_background_audio;
+  action open_user_chrome;
+  action toggle_toolbar_side;
+  action toggle_reader;
+  action toggle_block_cookies;
+  action toggle_block_autoplay;
+  action toggle_block_app_redirects;
+  action cycle_archive_after;
+  action cycle_translation_engine;
+  action new_tab;
+  action clear_history;
+  action open_find;
+  action close_find;
+  action find_next;
+  action toggle_private;
+  action toggle_block_trackers;
+  action switch_workspace;
+  action copy_url;
+  action reload_page;
+  action share_page;
+  action pin_tab;
+  action translate_page;
+  action archive_tab;
+  action connect_sync;
+  action open_shortcut_github;
+  action open_shortcut_youtube;
+  action open_shortcut_x;
+  action open_shortcut_mdn;
+
+  shortcut "Escape" action close_menu;
+
+  view {
+    Padding(16) {
+      VStack(spacing: 14) {
+        // Home view or NativeSurfaceSlot placeholder (#810 GeckoView / WebView)
+        If(show_home) {
+          VStack(spacing: 16) {
+            Card {
+              Padding(16) {
+                VStack(spacing: 12) {
+                  HStack(spacing: 8) {
+                    Title("Nami")
+                    If(private_mode) {
+                      Caption("Private")
+                    }
+                  }
+                  TextField(url, "検索または URL を入力", action: navigate_url)
+                }
+              }
+            }
+
+            HStack(spacing: 8) {
+              Button("GitHub", action: open_shortcut_github, tone: secondary)
+              Button("YouTube", action: open_shortcut_youtube, tone: secondary)
+              Button("X", action: open_shortcut_x, tone: secondary)
+              Button("MDN", action: open_shortcut_mdn, tone: secondary)
+            }
+          }
+        }
+
+        If(!show_home) {
+          VStack(spacing: 10) {
+            // Find-in-page bar
+            If(show_find) {
+              Card {
+                Padding(10) {
+                  HStack(spacing: 6) {
+                    Grow(1) {
+                      TextField(find_query, "ページ内検索", action: find_next)
+                    }
+                    Button("次", action: find_next, tone: secondary)
+                    Button("閉じる", action: close_find, tone: ghost)
+                  }
+                }
+              }
+            }
+
+            Card {
+              Padding(16) {
+                VStack(spacing: 6) {
+                  Title("{active_tab_title}")
+                  Caption("{url}")
+                  Caption("WebView / GeckoView Surface Slot")
+                }
+              }
+            }
+
+            HStack(spacing: 8) {
+              Button("戻る", action: go_back, tone: ghost)
+              Button("進む", action: go_forward, tone: ghost)
+              Button("再読込", action: reload_page, tone: ghost)
+            }
+          }
+        }
+
+        // Bottom minimal floating pill bar (zero-chrome style)
+        Card {
+          Padding(6) {
+            HStack(spacing: 4) {
+              Button("ホーム", action: go_home, tone: ghost)
+              Button("タブ", action: open_tabs, tone: ghost)
+              Button("履歴", action: open_history, tone: ghost)
+              Button("メニュー", action: open_menu, tone: primary)
+            }
+          }
+        }
+
+        // Tab switcher / carousel sheet (#813 scroll-snap target)
+        If(show_tabs) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 10) {
+                HStack(spacing: 6) {
+                  Title("タブ")
+                  Caption("{workspace}")
+                  Button("閉じる", action: close_tabs, tone: ghost)
+                }
+
+                HStack(spacing: 6) {
+                  Button("切替", action: switch_workspace, tone: secondary)
+                  Button("新規", action: new_tab, tone: primary)
+                }
+
+                HStack(spacing: 6) {
+                  Button("閉じたタブ", action: open_recently_closed, tone: ghost)
+                  Button("アーカイブ", action: open_archive, tone: ghost)
+                }
+
+                TextField(tab_query, "タブを検索", action: open_tabs)
+
+                VStack(spacing: 8) {
+                  Card {
+                    Padding(10) {
+                      VStack(spacing: 4) {
+                        Text("Nami Home")
+                        Caption("個人")
+                      }
+                    }
+                  }
+                  Card {
+                    Padding(10) {
+                      VStack(spacing: 4) {
+                        Text("GitHub")
+                        Caption("仕事")
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // History / Bookmarks sheet
+        If(show_history) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 10) {
+                HStack(spacing: 8) {
+                  Title("履歴")
+                  Button("閉じる", action: close_history, tone: ghost)
+                }
+                HStack(spacing: 6) {
+                  Button("ブックマーク", action: open_bookmarks, tone: secondary)
+                  Button("消去", action: clear_history, tone: ghost)
+                }
+                VStack(spacing: 6) {
+                  Card {
+                    Padding(10) {
+                      VStack(spacing: 2) {
+                        Text("GitHub")
+                        Caption("github.com")
+                      }
+                    }
+                  }
+                  Card {
+                    Padding(10) {
+                      VStack(spacing: 2) {
+                        Text("MDN")
+                        Caption("mozilla.org")
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // Unified menu sheet
+        If(show_menu) {
+          Card {
+            Padding(14) {
+              VStack(spacing: 10) {
+                TextField(url, "https://...", action: navigate_url)
+
+                HStack(spacing: 6) {
+                  Button("コピー", action: copy_url, tone: secondary)
+                  Button("再読込", action: reload_page, tone: secondary)
+                  Button("共有", action: share_page, tone: secondary)
+                }
+
+                HStack(spacing: 6) {
+                  Button("Private 切替", action: toggle_private, tone: ghost)
+                  Button("ピン留め", action: pin_tab, tone: ghost)
+                }
+
+                HStack(spacing: 6) {
+                  Button("ページ内検索", action: open_find, tone: ghost)
+                  Button("翻訳", action: translate_page, tone: ghost)
+                }
+
+                HStack(spacing: 6) {
+                  Button("アーカイブ", action: archive_tab, tone: ghost)
+                  Button("設定", action: open_settings, tone: secondary)
+                }
+
+                HStack(spacing: 6) {
+                  Button("リーダー", action: toggle_reader, tone: ghost)
+                  Button("拡張機能", action: open_extensions, tone: secondary)
+                }
+
+                HStack(spacing: 6) {
+                  Button("2画面分割", action: toggle_split_view, tone: ghost)
+                  Button("PC版サイト", action: toggle_desktop_site, tone: ghost)
+                }
+
+                HStack(spacing: 6) {
+                  Button("縮小", action: zoom_out, tone: ghost)
+                  Caption("{page_zoom}")
+                  Button("拡大", action: zoom_in, tone: ghost)
+                }
+
+                HStack(spacing: 6) {
+                  Button("PDF保存", action: save_pdf, tone: ghost)
+                  Button("ホームに追加", action: add_to_home, tone: ghost)
+                  Button("サイト情報", action: open_site_info, tone: secondary)
+                }
+
+                HStack(spacing: 6) {
+                  Button("ミュート", action: toggle_tab_mute, tone: ghost)
+                  Button("PiP", action: toggle_pip, tone: ghost)
+                  Button("QR", action: open_qr, tone: ghost)
+                }
+
+                Button("閉じる", action: close_menu, tone: primary)
+              }
+            }
+          }
+        }
+
+        // Bookmarks sheet
+        If(show_bookmarks) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 10) {
+                VStack(spacing: 6) {
+                  Title("ブックマーク")
+                  Button("閉じる", action: close_bookmarks, tone: ghost)
+                }
+                VStack(spacing: 6) {
+                  Card {
+                    Padding(8) {
+                      VStack(spacing: 2) {
+                        Text("AmeUI")
+                        Caption("github.com")
+                      }
+                    }
+                  }
+                  Card {
+                    Padding(8) {
+                      VStack(spacing: 2) {
+                        Text("MDN")
+                        Caption("mozilla.org")
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // Downloads sheet
+        If(show_downloads) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 10) {
+                HStack(spacing: 8) {
+                  Title("ダウンロード")
+                  Button("閉じる", action: close_downloads, tone: ghost)
+                }
+                Card {
+                  Padding(10) {
+                    HStack(spacing: 8) {
+                      Grow(1) {
+                        VStack(spacing: 2) {
+                          Text("nami-release.apk")
+                          Caption("完了 · 18.4 MB")
+                        }
+                      }
+                      Button("開く", action: open_download_file, tone: primary)
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // Glance / Peek link preview sheet (Arc-style)
+        If(show_glance) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                  Title("プレビュー")
+                  Button("拡大", action: expand_glance, tone: primary)
+                  Button("閉じる", action: close_glance, tone: ghost)
+                }
+                Caption("{url}")
+                Caption("リンク先プレビュー（本タブを増やしません）")
+              }
+            }
+          }
+        }
+
+        // Extensions sheet (Orion / GeckoView WebExtensions)
+        If(show_extensions) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                  Title("拡張機能")
+                  Button("閉じる", action: close_extensions, tone: ghost)
+                }
+                Card {
+                  Padding(10) {
+                    VStack(spacing: 2) {
+                      Text("uBlock Origin")
+                      Caption("有効 · コンテンツ遮断")
+                    }
+                  }
+                }
+                Card {
+                  Padding(10) {
+                    VStack(spacing: 2) {
+                      Text("Dark Reader")
+                      Caption("無効 · 表示テーマ")
+                    }
+                  }
+                }
+                Card {
+                  Padding(10) {
+                    HStack(spacing: 8) {
+                      Grow(1) {
+                        VStack(spacing: 2) {
+                          Text("Bitwarden")
+                          Caption("有効 · パスワード管理")
+                        }
+                      }
+                      Button("開く", action: open_extension_popup, tone: primary)
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // Extension Popup sheet (e.g. Bitwarden popup UI inside GeckoView)
+        If(show_extension_popup) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                  Title("Bitwarden")
+                  Button("閉じる", action: close_extension_popup, tone: ghost)
+                }
+                Caption("拡張機能ポップアップ領域")
+                Caption("ログイン候補・TOTP・自動入力")
+              }
+            }
+          }
+        }
+
+        // Site Permissions sheet (GeckoView ContentDelegate)
+        If(show_permissions) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                  Title("サイト権限")
+                  Button("閉じる", action: close_permissions, tone: ghost)
+                }
+                Caption("{url}")
+                Caption("カメラ: 毎回確認")
+                Caption("マイク: 毎回確認")
+                Caption("位置情報: ブロック")
+                Caption("通知: ブロック")
+              }
+            }
+          }
+        }
+
+        // Clear Browsing Data sheet
+        If(show_clear_data) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                  Title("データ消去")
+                  Button("閉じる", action: close_clear_data, tone: ghost)
+                }
+                Caption("Cookie・キャッシュ・履歴・サイトデータ")
+                Button("今すぐ消去", action: clear_data_now, tone: primary)
+              }
+            }
+          }
+        }
+
+        // Recently Closed Tabs sheet
+        If(show_recently_closed) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                  Title("最近閉じたタブ")
+                  Button("閉じる", action: close_recently_closed, tone: ghost)
+                }
+                Card {
+                  Padding(10) {
+                    HStack(spacing: 8) {
+                      Grow(1) {
+                        VStack(spacing: 2) {
+                          Text("MDN")
+                          Caption("mozilla.org")
+                        }
+                      }
+                      Button("復元", action: restore_closed_tab, tone: primary)
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // Search Engine Picker sheet
+        If(show_search_engines) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                  Title("検索エンジン")
+                  Button("閉じる", action: close_search_engines, tone: ghost)
+                }
+                HStack(spacing: 6) {
+                  Button("DuckDuckGo", action: select_search_engine, tone: primary)
+                  Button("Brave", action: select_search_engine, tone: secondary)
+                }
+                HStack(spacing: 6) {
+                  Button("Kagi", action: select_search_engine, tone: ghost)
+                  Button("Startpage", action: select_search_engine, tone: ghost)
+                }
+              }
+            }
+          }
+        }
+
+        // Saved Passwords / Autofill sheet
+        If(show_passwords) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                  Title("パスワード")
+                  Button("閉じる", action: close_passwords, tone: ghost)
+                }
+                Caption("保存済みログインと自動入力")
+                Caption("Android 自動入力サービス対応")
+                Card {
+                  Padding(10) {
+                    VStack(spacing: 2) {
+                      Text("github.com")
+                      Caption("user@example.com")
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // Reading List / Offline Pages sheet
+        If(show_reading_list) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                  Title("リーディングリスト")
+                  Button("閉じる", action: close_reading_list, tone: ghost)
+                }
+                Card {
+                  Padding(10) {
+                    VStack(spacing: 2) {
+                      Text("AmeUI Docs")
+                      Caption("オフライン保存済み")
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // About / Diagnostics sheet
+        If(show_about) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 6) {
+                HStack(spacing: 8) {
+                  Title("Nami について")
+                  Button("閉じる", action: close_about, tone: ghost)
+                }
+                Caption("Nami 0.1.0")
+                Caption("Engine: GeckoView")
+                Caption("UI: AmeUI")
+              }
+            }
+          }
+        }
+
+        // Archived Tabs sheet (Arc auto-archive)
+        If(show_archive) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                  Title("アーカイブ")
+                  Button("閉じる", action: close_archive, tone: ghost)
+                }
+                Card {
+                  Padding(10) {
+                    HStack(spacing: 8) {
+                      Grow(1) {
+                        VStack(spacing: 2) {
+                          Text("AmeUI")
+                          Caption("24時間前にアーカイブ")
+                        }
+                      }
+                      Button("復元", action: restore_archived_tab, tone: primary)
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // Site Info / TLS / Tracker sheet
+        If(show_site_info) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                  Title("サイト情報")
+                  Button("閉じる", action: close_site_info, tone: ghost)
+                }
+                Caption("{url}")
+                Caption("接続: 保護された通信 (HTTPS)")
+                Caption("ブロック済みトラッカー: 3件")
+                Button("サイト権限を開く", action: open_permissions, tone: secondary)
+              }
+            }
+          }
+        }
+
+        // Security & Privacy Policy sheet (Japanese)
+        If(show_security) {
+          Card {
+            Padding(12) {
+              VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                  Title("セキュリティ設定")
+                  Button("閉じる", action: close_security, tone: ghost)
+                }
+                Caption("リスクのある機能を個別にオン・オフできます")
+                Caption("DNS (DoH): {doh_provider}")
+                Caption("アドレスバー: {address_bar_mode}")
+                HStack(spacing: 6) {
+                  Button("UIツリー公開", action: toggle_expose_a11y_tree, tone: ghost)
+                  Button("スクショ保護", action: toggle_block_screen_capture, tone: ghost)
+                }
+                HStack(spacing: 6) {
+                  Button("HTTPSのみ", action: toggle_https_only, tone: secondary)
+                  Button("外部アプリ遮断", action: toggle_block_app_redirects, tone: secondary)
+                }
+                HStack(spacing: 6) {
+                  Button("拡張機能許可", action: toggle_allow_extensions, tone: ghost)
+                  Button("userChrome許可", action: toggle_allow_user_chrome, tone: ghost)
+                }
+                HStack(spacing: 6) {
+                  Button("DNS切替", action: cycle_doh_provider, tone: secondary)
+                  Button("アドレスバー切替", action: toggle_address_bar_mode, tone: ghost)
+                }
+                Button("堅牢プリセットを適用", action: apply_hardened_preset, tone: primary)
+              }
+            }
+          }
+        }
+
+        // Settings sheet
+        If(show_settings) {
+          Card {
+            Padding(14) {
+              VStack(spacing: 10) {
+                HStack(spacing: 8) {
+                  Title("設定")
+                  Button("閉じる", action: close_settings, tone: ghost)
+                }
+                Caption("検索エンジン: {search_engine}")
+                Caption("翻訳: {translation_engine}")
+                Caption("自動アーカイブ: {archive_after}")
+                Caption("片手モード: {toolbar_side}")
+                Caption("同期状態: {sync_status}")
+                HStack(spacing: 8) {
+                  Button("トラッカー遮断", action: toggle_block_trackers, tone: secondary)
+                  Button("自動アーカイブ", action: cycle_archive_after, tone: ghost)
+                }
+                HStack(spacing: 8) {
+                  Button("Cookie遮断", action: toggle_block_cookies, tone: ghost)
+                  Button("自動再生停止", action: toggle_block_autoplay, tone: ghost)
+                }
+                HStack(spacing: 8) {
+                  Button("外部アプリ遷移遮断", action: toggle_block_app_redirects, tone: secondary)
+                  Button("セキュリティ", action: open_security, tone: primary)
+                }
+                HStack(spacing: 8) {
+                  Button("片手配置", action: toggle_toolbar_side, tone: ghost)
+                  Button("サイト権限", action: open_permissions, tone: secondary)
+                }
+                HStack(spacing: 8) {
+                  Button("バックグラウンド再生", action: toggle_background_audio, tone: ghost)
+                  Button("userChrome", action: open_user_chrome, tone: secondary)
+                }
+                HStack(spacing: 8) {
+                  Button("翻訳モデル", action: cycle_translation_engine, tone: secondary)
+                  Button("検索エンジン", action: open_search_engines, tone: ghost)
+                }
+                HStack(spacing: 8) {
+                  Button("パスワード", action: open_passwords, tone: ghost)
+                  Button("リーディングリスト", action: open_reading_list, tone: ghost)
+                }
+                HStack(spacing: 8) {
+                  Button("データ消去", action: open_clear_data, tone: ghost)
+                  Button("このアプリ", action: open_about, tone: ghost)
+                }
+                Button("Firefox 同期", action: connect_sync, tone: primary)
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

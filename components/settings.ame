@@ -1,0 +1,70 @@
+// Linear / OpenCode-inspired settings & preferences components (Obsidian tokens).
+// Each instance receives host callbacks through its Action parameters.
+
+component SettingsSectionHeader(title: String, subtitle: String) {
+  VStack(spacing: 2) {
+    Text(title, size: 14).weight(medium)
+    Caption("{subtitle}")
+  }
+}
+
+component SettingsRowSwitch(title: String, description: String, enabled: Bool, on_toggle: Action) {
+  Surface(padding: 12, spacing: 0, radius: 10, border: false, background: "#1a1e25") {
+    HStack(spacing: 12, align_items: center) {
+      Grow(1) {
+        VStack(spacing: 2) {
+          Text(title, size: 13).weight(medium)
+          Caption("{description}")
+        }
+      }
+      If(enabled) {
+        Button("ON", action: on_toggle, tone: secondary, size: small)
+      } else {
+        Button("OFF", action: on_toggle, tone: ghost, size: small)
+      }
+    }
+  }
+}
+
+component SettingsRowChoice(title: String, description: String, value_label: String, on_cycle: Action) {
+  Surface(padding: 12, spacing: 0, radius: 10, border: false, background: "#1a1e25") {
+    HStack(spacing: 12, align_items: center) {
+      Grow(1) {
+        VStack(spacing: 2) {
+          Text(title, size: 13).weight(medium)
+          Caption("{description}")
+        }
+      }
+      Button("{value_label}", action: on_cycle, tone: secondary, size: small)
+    }
+  }
+}
+
+component SettingsRowAction(title: String, description: String, action_label: String, on_press: Action) {
+  Surface(padding: 12, spacing: 0, radius: 10, border: false, background: "#1a1e25") {
+    HStack(spacing: 12, align_items: center) {
+      Grow(1) {
+        VStack(spacing: 2) {
+          Text(title, size: 13).weight(medium)
+          Caption("{description}")
+        }
+      }
+      Button("{action_label}", action: on_press, tone: secondary, size: small)
+    }
+  }
+}
+
+component DangerZoneRow(title: String, description: String, button_label: String, on_press: Action) {
+  Surface(padding: 12, spacing: 0, radius: 10, border: false, background: "#231518") {
+    HStack(spacing: 12, align_items: center) {
+      Surface(padding: 0, spacing: 0, radius: 2, border: false, background: "#e05a65") { Spacer }.frame(width: 2, height: 28)
+      Grow(1) {
+        VStack(spacing: 2) {
+          Text(title, size: 13).weight(medium)
+          Caption("{description}")
+        }
+      }
+      Button("{button_label}", action: on_press, tone: destructive, size: small)
+    }
+  }
+}

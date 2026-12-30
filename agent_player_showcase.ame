@@ -1,0 +1,77 @@
+// Focused showcase for AmeKit's OpenCode-inspired agent components
+// and Yureru-inspired media player components.
+
+app AmeKitAgentPlayerShowcase {
+  window {
+    title: "AmeKit Agent & Player Showcase"
+    size: 860, 680
+    min_size: 480, 360
+  }
+  theme {
+    mode: dark;
+    background: "#0d1116";
+    surface: "#1a1e25";
+    surface_border: "#252a33";
+    text: "#e6e8ec";
+    secondary_text: "#9ba1a9";
+    placeholder_text: "#6d6f75";
+    input_background: "#161a20";
+    input_border: "#2a2f38";
+    accent: "#6d6f75";
+    panel_radius: 10;
+    control_radius: 6;
+    input_radius: 6;
+    body_font_size: 13;
+    title_font_size: 16;
+    caption_font_size: 11;
+  }
+
+  bind composer_prompt: String = "";
+  bind seek_pos: Float = 22.0;
+  bind video_mode: Bool = true;
+
+  action on_prompt_change {}
+  action on_send {}
+  action on_mode_video { video_mode = true; }
+  action on_mode_artwork { video_mode = false; }
+  action on_timer {}
+  action on_fav {}
+  action on_seek {}
+  action on_shuffle {}
+  action on_prev {}
+  action on_play {}
+  action on_next {}
+  action on_repeat {}
+  action on_up_next {}
+
+  import "components/layout.ame";
+  import "components/agent.ame";
+  import "components/player.ame";
+
+  view {
+    Padding(18) {
+      VStack(spacing: 14) {
+        StatusHeaderBar(app_name: "AmeKit", workspace: "obsidian", title: "Agent & Player Components", token_text: "114k")
+
+        VStack(spacing: 8) {
+          StepLogRow(status_label: "開始", title: "標準色・タイポグラフィを OpenCode 準拠で統一", detail: "2 件のコマンドを実行中")
+          StepLogRowDone(status_label: "完了", title: "AmeKit に agent.ame / player.ame を追加", detail: "10 コンポーネントを検証済み")
+        }
+
+        CommandComposerBox(prompt: composer_prompt, placeholder: "何でも質問できます。/ でコマンド、@ でコンテキストを追加…", mode_label: "Build", model_label: "AmeKit Obsidian v1", on_change: on_prompt_change, on_send: on_send)
+
+        LabeledDivider(label: "メディアプレイヤー（Yureru 系）")
+
+        HStack(spacing: 10, align_items: center) {
+          ModeSwitchPill(video_active: video_mode, first_label: "動画", second_label: "ジャケット", on_first: on_mode_video, on_second: on_mode_artwork)
+          Spacer
+        }
+
+        NowPlayingHeader(title: "Midnight Drift", artist: "Sample Artist", on_timer: on_timer, on_favorite: on_fav)
+        SeekBarWithTime(position: seek_pos, elapsed: "0:35", duration: "3:58", on_seek: on_seek)
+        PlayerTransportDeck(on_shuffle: on_shuffle, on_prev: on_prev, on_play: on_play, on_next: on_next, on_repeat: on_repeat)
+        UpNextTriggerRow(label: "次のコンテンツ", on_open: on_up_next)
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+// Studio controls: knob / numeric / switch / stepper / select / tabs /
+// swatches / notepad / pagination. All interactive components take
+// `on_*: Action` parameters (AmeUI REQ-632); the host passes a declared
+// action name at each call site and can wire every instance differently.
+
+component MacroKnobRow(label: String, value_text: String, gain: Float, on_change: Action) {
+  HStack(spacing: 14, align_items: center) {
+    Knob(gain, min: 0.0, max: 1.0, action: on_change, step: 0.01, name: "{label}")
+    VStack(spacing: 2) {
+      Text(label, size: 12).weight(medium)
+      Caption("{value_text}")
+    }
+    Spacer
+  }
+}
+
+component TunedValueRow(label: String, value_text: String, value: Float, unit_text: String, on_change: Action) {
+  VStack(spacing: 4) {
+    HStack(spacing: 6, align_items: center) {
+      Text(label, size: 12).weight(medium)
+      Spacer
+      Caption("{value_text}")
+    }
+    ValueSlider(value, min: 0.0, max: 10.0, unit: "{unit_text}", precision: 2, action: on_change).a11y_label("{label}")
+  }
+}
+
+component SwitchSettingRow(label: String, subtitle: String, enabled: Bool, on_change: Action) {
+  HStack(spacing: 10, align_items: center) {
+    VStack(spacing: 2) {
+      Text(label, size: 13).weight(medium)
+      If(subtitle != "") {
+        Caption("{subtitle}")
+      }
+    }
+    Spacer
+    Switch("{label}", enabled, action: on_change)
+  }
+}
+
+component StepAmountRow(label: String, count: Float, on_change: Action) {
+  HStack(spacing: 8, align_items: center) {
+    Text(label, size: 12).weight(medium)
+    Spacer
+    Stepper(count, step: 1, min: 0.0, max: 64.0, action: on_change).a11y_label("{label}")
+  }
+}
+
+component SnapSelectBar(snap: String, on_change: Action) {
+  HStack(spacing: 8, align_items: center) {
+    Caption("スナップ")
+    Select(snap, action: on_change) {
+      Option("off", "オフ")
+      Option("bar", "1小節")
+      Option("beat", "1拍")
+      Option("eighth", "8分")
+      Option("sixteenth", "16分")
+    }
+    Spacer
+  }
+}
+
+component TabbedPaneCard(first_title: String, second_title: String, active: String, on_change: Action) {
+  Surface(padding: 10, spacing: 0, radius: 8, border: false, background: "#1a1e25") {
+    VStack(spacing: 8) {
+      Tabs(active, action: on_change) {
+        Tab("first", "{first_title}") {
+          slot
+        }
+        Tab("second", "{second_title}") {
+          Caption("このペインはプレースホルダーです")
+        }
+      }
+    }
+  }
+}
+
+component UnitAmountRow(label: String, value: Float, unit: String, on_value: Action, on_unit: Action) {
+  HStack(spacing: 8, align_items: center) {
+    Text(label, size: 12).weight(medium)
+    Spacer
+    UnitPicker(value, unit, min: 0.0, max: 4.0, value_action: on_value, unit_action: on_unit) {
+      Option("x", "×")
+      Option("percent", "%")
+    }
+  }
+}
+
+component TintSwatchCard(title: String, tint: String) {
+  Card(padding: 10, spacing: 6) {
+    VStack(spacing: 6) {
+      Text(title, size: 12).weight(medium)
+      ColorSwatches(selected: tint) {
+        Swatch("#1a1e25")
+        Swatch("#211c12")
+        Swatch("#2fb246")
+        Swatch("#5aa0e8")
+      }
+    }
+  }
+}
+
+component NotePadCard(title: String, notes: String, on_change: Action) {
+  Card(padding: 10, spacing: 6) {
+    VStack(spacing: 6) {
+      HStack(spacing: 6, align_items: center) {
+        Text(title, size: 12).weight(medium)
+        Spacer
+      }
+      TextArea(notes, "作業メモを入力", 72, action: on_change)
+    }
+  }
+}
+
+component PageNavFooter(page: Int, total: Int, on_change: Action) {
+  HStack(spacing: 8, align_items: center) {
+    Spacer
+    Pagination(page, total, action: on_change).a11y_label("ページ移動")
+    Spacer
+  }
+}
+
+component HairlineDivider() {
+  Padding(vertical: 2) {
+    Divider
+  }
+}

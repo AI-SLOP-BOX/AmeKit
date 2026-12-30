@@ -1,0 +1,75 @@
+// Nami v3: sleek dark Arc Search-inspired mobile browser chrome (AmeUI).
+app Nami {
+  window { title: "Nami" size: 390, 844 min_size: 320, 560 }
+  theme dark;
+
+  bind url: String = "";
+  action navigate_url;
+  action go_home;
+  action open_tabs;
+  action open_history;
+  action open_menu;
+  action clear_url;
+
+  view {
+    Padding(18) {
+      VStack(spacing: 14) {
+        // Top tab preview carousel card
+        Surface(background: "#1E2230", border: true, radius: 22) {
+          Padding(16) {
+            VStack(spacing: 10) {
+              HStack(spacing: 8) {
+                Caption("Nami")
+                Spacer
+                Caption("Private OFF")
+              }
+              Title("新しいタブ")
+              Caption("開いているページがここに表示されます")
+            }
+          }
+        }
+
+        // Single floating Arc-style search bar
+        Surface(background: "#262B3D", border: true, radius: 24) {
+          Padding(12) {
+            HStack(spacing: 8) {
+              Grow(1) {
+                TextField(url, "検索または URL を入力", action: navigate_url)
+              }
+              Button("×", action: clear_url, tone: ghost)
+            }
+          }
+        }
+
+        // Clean suggestion row
+        Surface(background: "#1A1E2B", border: true, radius: 16) {
+          Padding(12) {
+            HStack(spacing: 10) {
+              Caption("検索候補")
+              Spacer
+              Caption("Enter で開く")
+            }
+          }
+        }
+
+        // Push bottom bar to the real bottom edge
+        Spacer
+
+        // Bottom floating pill toolbar
+        Surface(background: "#1B1F2C", border: true, radius: 28) {
+          Padding(8) {
+            HStack(spacing: 6) {
+              Button("ホーム", action: go_home, tone: ghost)
+              Spacer
+              Button("タブ", action: open_tabs, tone: ghost)
+              Spacer
+              Button("履歴", action: open_history, tone: ghost)
+              Spacer
+              Button("メニュー", action: open_menu, tone: primary)
+            }
+          }
+        }
+      }
+    }
+  }
+}

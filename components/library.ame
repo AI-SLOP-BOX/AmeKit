@@ -1,0 +1,86 @@
+// Yureru-inspired library, queue, lyrics, and mini-player components.
+// Calm obsidian elevation with zero wireframe borders.
+
+component QueueTrackRow(index_text: String, title: String, artist: String, duration: String, on_play: Action, on_more: Action) {
+  HitArea("amekit_queue_row", action: on_play) {
+    Surface(padding: 8, spacing: 0, radius: 8, border: false, background: "#0d1116") {
+      HStack(spacing: 10, align_items: center) {
+        Text(index_text, size: 12)
+        Grow(1) {
+          VStack(spacing: 1) {
+            Text(title, size: 13).weight(medium)
+            Caption("{artist}")
+          }
+        }
+        Caption("{duration}")
+        IconButton("more", action: on_more, tone: ghost, size: small)
+      }
+    }
+  }
+}
+
+component QueueTrackRowActive(title: String, artist: String, duration: String, on_more: Action) {
+  Surface(padding: 8, spacing: 0, radius: 8, border: false, background: "#1a1e25") {
+    HStack(spacing: 10, align_items: center) {
+      Surface(padding: 0, spacing: 0, radius: 2, border: false, background: "#2fb246") { Spacer }.frame(width: 2, height: 20)
+      Grow(1) {
+        VStack(spacing: 1) {
+          Text(title, size: 13).weight(medium)
+          Caption("{artist}")
+        }
+      }
+      Caption("{duration}")
+      IconButton("more", action: on_more, tone: ghost, size: small)
+    }
+  }
+}
+
+component LyricLineRow(text: String, active: Bool) {
+  If(active) {
+    Padding(horizontal: 12, vertical: 4) {
+      Text(text, size: 15).weight(medium)
+    }
+  } else {
+    Padding(horizontal: 12, vertical: 4) {
+      Caption("{text}")
+    }
+  }
+}
+
+component MiniPlayerBar(title: String, artist: String, elapsed: String, on_prev: Action, on_play: Action, on_next: Action) {
+  Surface(padding: 10, spacing: 0, radius: 12, border: false, background: "#1a1e25") {
+    HStack(spacing: 12, align_items: center) {
+      Surface(padding: 0, spacing: 0, radius: 6, border: false, background: "#20242a") {
+        Center { Icon("music", 16) }
+      }.frame(width: 36, height: 36)
+      Grow(1) {
+        VStack(spacing: 1) {
+          Text(title, size: 13).weight(medium)
+          Caption("{artist}")
+        }
+      }
+      Caption("{elapsed}")
+      HStack(spacing: 4, align_items: center) {
+        IconButton("skip_back", action: on_prev, tone: ghost, size: small)
+        IconButton("play", action: on_play, tone: secondary, size: small)
+        IconButton("skip_forward", action: on_next, tone: ghost, size: small)
+      }
+    }
+  }
+}
+
+component AlbumArtCard(title: String, subtitle: String, on_open: Action) {
+  HitArea("amekit_album_card", action: on_open) {
+    Surface(padding: 10, spacing: 8, radius: 10, border: false, background: "#1a1e25") {
+      VStack(spacing: 8) {
+        Surface(padding: 0, spacing: 0, radius: 8, border: false, background: "#20242a") {
+          Center { Icon("play", 18) }
+        }.frame(height: 84)
+        VStack(spacing: 2) {
+          Text(title, size: 13).weight(medium)
+          Caption("{subtitle}")
+        }
+      }
+    }
+  }
+}

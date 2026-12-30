@@ -1,0 +1,150 @@
+// Everyday application UI patterns built from AmeUI primitives.
+
+component AlertCallout(tone: String, title: String, message: String) {
+  If(tone == "error") {
+    Surface(padding: 10, spacing: 4, radius: 8, border: false, background: "#231518") {
+      VStack(spacing: 3) {
+        HStack(spacing: 6, align_items: center) {
+          Badge("ERROR", tone: destructive)
+          Text(title, size: 13).weight(medium)
+        }
+        Caption("{message}")
+      }
+    }
+  } else {
+    If(tone == "warning") {
+      Surface(padding: 10, spacing: 4, radius: 8, border: false, background: "#211c12") {
+        VStack(spacing: 3) {
+          HStack(spacing: 6, align_items: center) {
+            Badge("WARN", tone: neutral)
+            Text(title, size: 13).weight(medium)
+          }
+          Caption("{message}")
+        }
+      }
+    } else {
+      Surface(padding: 10, spacing: 4, radius: 8, border: false, background: "#131b24") {
+        VStack(spacing: 3) {
+          HStack(spacing: 6, align_items: center) {
+            Badge("INFO", tone: primary)
+            Text(title, size: 13).weight(medium)
+          }
+          Caption("{message}")
+        }
+      }
+    }
+  }
+}
+
+component AvatarUserRow(initials: String, name: String, role_text: String, status_badge: String) {
+  Surface(padding: 10, spacing: 10, radius: 10, border: false, background: "#1a1e25") {
+    HStack(spacing: 10, align_items: center) {
+      Surface(padding: 0, spacing: 0, radius: 16, border: false, background: "#6d6f75") {
+        Center { Text(initials, size: 12).weight(medium) }
+      }.frame(width: 32, height: 32)
+      Grow(1) {
+        VStack(spacing: 2) {
+          Text(name, size: 13).weight(medium)
+          If(role_text != "") { Caption("{role_text}") }
+        }
+      }
+      If(status_badge != "") {
+        Badge("{status_badge}", tone: neutral)
+      }
+    }
+  }
+}
+
+component CommandPaletteItem(title: String, category: String, shortcut: String, active: Bool, on_run: Action) {
+  If(active) {
+    Surface(padding: 8, spacing: 8, radius: 8, border: false, background: "#20242a") {
+      HStack(spacing: 8, align_items: center) {
+        Badge("{category}", tone: primary)
+        Grow(1) { Text(title, size: 13).weight(medium) }
+        If(shortcut != "") {
+          Surface(padding: 4, spacing: 0, radius: 5, border: false, background: "#0d1116") {
+            Padding(horizontal: 4, vertical: 0) { Text(shortcut, size: 10).weight(medium) }
+          }
+        }
+        Button("実行", action: on_run, tone: primary, size: small)
+      }
+    }
+  } else {
+    Surface(padding: 8, spacing: 8, radius: 8, border: false, background: "#1a1e25") {
+      HStack(spacing: 8, align_items: center) {
+        Badge("{category}", tone: neutral)
+        Grow(1) { Text(title, size: 13) }
+        Button("実行", action: on_run, tone: ghost, size: small)
+      }
+    }
+  }
+}
+
+component CopyableCodeBox(label: String, code_text: String, on_copy: Action) {
+  Surface(padding: 10, spacing: 6, radius: 8, border: false, background: "#0d1116") {
+    VStack(spacing: 6) {
+      HStack(spacing: 8, align_items: center) {
+        Caption("{label}")
+        Spacer
+        Button("コピー", action: on_copy, tone: secondary, size: small)
+      }
+      Surface(padding: 8, spacing: 0, radius: 6, border: false, background: "#1a1e25") {
+        Text(code_text, size: 12)
+      }
+    }
+  }
+}
+
+component SkeletonPlaceholderRow() {
+  Surface(padding: 10, spacing: 10, radius: 8, border: false, background: "#1a1e25") {
+    HStack(spacing: 10, align_items: center) {
+      Surface(padding: 0, spacing: 0, radius: 14, border: false, background: "#20242a") { Spacer }.frame(width: 28, height: 28)
+      Grow(1) {
+        VStack(spacing: 6) {
+          Surface(padding: 0, spacing: 0, radius: 4, border: false, background: "#20242a") { Spacer }.frame(width: 180, height: 10)
+          Surface(padding: 0, spacing: 0, radius: 4, border: false, background: "#20242a") { Spacer }.frame(width: 120, height: 8)
+        }
+      }
+    }
+  }
+}
+
+component WizardStepRail(step_num: Int, first_label: String, second_label: String, third_label: String) {
+  Surface(padding: 10, spacing: 8, radius: 10, border: false, background: "#1a1e25") {
+    HStack(spacing: 10, align_items: center) {
+      If(step_num >= 1) { Badge("1. {first_label}", tone: primary) } else { Badge("1. {first_label}", tone: neutral) }
+      Caption("›")
+      If(step_num >= 2) { Badge("2. {second_label}", tone: primary) } else { Badge("2. {second_label}", tone: neutral) }
+      Caption("›")
+      If(step_num >= 3) { Badge("3. {third_label}", tone: primary) } else { Badge("3. {third_label}", tone: neutral) }
+    }
+  }
+}
+
+component PropertyInspectorRow(label: String, value_text: String, hint_text: String) {
+  Surface(padding: 8, spacing: 8, radius: 6, border: false, background: "#1a1e25") {
+    HStack(spacing: 8, align_items: center) {
+      Text(label, size: 12).weight(medium)
+      Spacer
+      Text(value_text, size: 12)
+    }
+  }.hint("{hint_text}")
+}
+
+component TreeItemRow(label: String, kind_tag: String, expanded: Bool, has_children: Bool, on_toggle: Action) {
+  Surface(padding: 6, spacing: 8, radius: 6, border: false, background: "#1a1e25") {
+    HStack(spacing: 8, align_items: center) {
+      If(has_children) {
+        If(expanded) {
+          Button("▼", action: on_toggle, tone: ghost, size: small)
+        } else {
+          Button("▶", action: on_toggle, tone: ghost, size: small)
+        }
+      } else {
+        Caption("•")
+      }
+      Grow(1) { Text(label, size: 12).weight(medium) }
+      If(kind_tag != "") { Badge("{kind_tag}", tone: neutral) }
+    }
+  }
+}

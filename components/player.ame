@@ -1,0 +1,67 @@
+// Yureru-inspired media player components (calm charcoal elevation, zero visual clutter).
+// Each instance receives host callbacks through its Action parameters.
+
+component ModeSwitchPill(video_active: Bool, first_label: String, second_label: String, on_first: Action, on_second: Action) {
+  Surface(padding: 3, spacing: 0, radius: 8, border: false, background: "#1a1e25") {
+    If(video_active) {
+      HStack(spacing: 2, align_items: center) {
+        Button("{first_label}", action: on_first, tone: secondary, size: small)
+        Button("{second_label}", action: on_second, tone: ghost, size: small)
+      }
+    } else {
+      HStack(spacing: 2, align_items: center) {
+        Button("{first_label}", action: on_first, tone: ghost, size: small)
+        Button("{second_label}", action: on_second, tone: secondary, size: small)
+      }
+    }
+  }
+}
+
+component NowPlayingHeader(title: String, artist: String, on_timer: Action, on_favorite: Action) {
+  HStack(spacing: 10, align_items: center) {
+    Grow(1) {
+      VStack(spacing: 2) {
+        Text(title, size: 15).weight(medium)
+        Caption("{artist}")
+      }
+    }
+    IconButton("clock", action: on_timer, tone: ghost, size: small)
+    IconButton("heart", action: on_favorite, tone: ghost, size: small)
+  }
+}
+
+component SeekBarWithTime(position: Float, elapsed: String, duration: String, on_seek: Action) {
+  VStack(spacing: 4) {
+    Slider(position, min: 0.0, max: 100.0, action: on_seek).a11y_label("再生位置")
+    HStack(spacing: 8, align_items: center) {
+      Caption("{elapsed}")
+      Spacer
+      Caption("{duration}")
+    }
+  }
+}
+
+component PlayerTransportDeck(on_shuffle: Action, on_prev: Action, on_play: Action, on_next: Action, on_repeat: Action) {
+  HStack(spacing: 14, align_items: center) {
+    Spacer
+    IconButton("split", action: on_shuffle, tone: ghost, size: small)
+    IconButton("skip_back", action: on_prev, tone: ghost, size: small)
+    IconButton("play", action: on_play, tone: secondary, size: regular)
+    IconButton("skip_forward", action: on_next, tone: ghost, size: small)
+    IconButton("repeat", action: on_repeat, tone: ghost, size: small)
+    Spacer
+  }
+}
+
+component UpNextTriggerRow(label: String, on_open: Action) {
+  HitArea("amekit_up_next", action: on_open) {
+    Surface(padding: 8, spacing: 0, radius: 8, border: false, background: "#0d1116") {
+      Center {
+        HStack(spacing: 6, align_items: center) {
+          Icon("chevron_up", 12)
+          Caption("{label}")
+        }
+      }
+    }
+  }
+}

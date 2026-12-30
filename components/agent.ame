@@ -1,0 +1,71 @@
+// OpenCode-inspired agent workflow components (Obsidian tokens, borderless elevation).
+// Each instance receives host callbacks through its Action parameters.
+
+component StepLogRow(status_label: String, title: String, detail: String) {
+  VStack(spacing: 3) {
+    HStack(spacing: 8, align_items: center) {
+      Surface(padding: 0, spacing: 0, radius: 2, border: false, background: "#6d6f75") { Spacer }.frame(width: 2, height: 12)
+      Text(status_label, size: 12).weight(medium)
+      Grow(1) { Text(title, size: 12) }
+    }
+    If(detail != "") {
+      Padding(horizontal: 10, vertical: 0) {
+        Caption("{detail}")
+      }
+    }
+  }
+}
+
+component StepLogRowDone(status_label: String, title: String, detail: String) {
+  VStack(spacing: 3) {
+    HStack(spacing: 8, align_items: center) {
+      Surface(padding: 0, spacing: 0, radius: 2, border: false, background: "#2fb246") { Spacer }.frame(width: 2, height: 12)
+      Text(status_label, size: 12).weight(medium)
+      Grow(1) { Text(title, size: 12) }
+    }
+    If(detail != "") {
+      Padding(horizontal: 10, vertical: 0) {
+        Caption("{detail}")
+      }
+    }
+  }
+}
+
+component ContextTokenPill(used_text: String) {
+  Surface(padding: 4, spacing: 0, radius: 12, border: false, background: "#1a1e25") {
+    Padding(horizontal: 6, vertical: 0) {
+      HStack(spacing: 6, align_items: center) {
+        Surface(padding: 0, spacing: 0, radius: 4, border: false, background: "#6d6f75") { Spacer }.frame(width: 8, height: 8)
+        Text(used_text, size: 11).weight(medium)
+      }
+    }
+  }
+}
+
+component StatusHeaderBar(app_name: String, workspace: String, title: String, token_text: String) {
+  Surface(padding: 8, spacing: 0, radius: 8, border: false, background: "#0d1116") {
+    HStack(spacing: 8, align_items: center) {
+      Text(app_name, size: 12).weight(medium)
+      Caption("/")
+      Caption("{workspace}")
+      Caption("/")
+      Grow(1) { Text(title, size: 12).weight(medium) }
+      ContextTokenPill(used_text: token_text)
+    }
+  }
+}
+
+component CommandComposerBox(prompt: String, placeholder: String, mode_label: String, model_label: String, on_change: Action, on_send: Action) {
+  Surface(padding: 12, spacing: 10, radius: 12, border: false, background: "#1a1e25") {
+    VStack(spacing: 10) {
+      TextField(prompt, "{placeholder}", action: on_change)
+      HStack(spacing: 10, align_items: center) {
+        Icon("add", 14)
+        Caption("{mode_label}")
+        Spacer
+        Caption("{model_label}")
+        IconButton("arrow_up", action: on_send, tone: secondary, size: small)
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+component AppTopBarShell(app_title: String, primary_label: String, on_home: Action, on_primary: Action) {
+  Surface(padding: 8, spacing: 0, radius: 0, border: false, background: "#0d1116") {
+    Padding(horizontal: 6, vertical: 0) {
+      HStack(spacing: 10, align_items: center) {
+        HitArea("home_brand", action: on_home) {
+          HStack(spacing: 8, align_items: center) {
+            Surface(padding: 0, spacing: 0, radius: 5, border: false, background: "#20242a") { Spacer }.frame(width: 22, height: 22)
+            Text(app_title, size: 14).weight(medium)
+          }
+        }
+        Spacer
+        If(primary_label != "") {
+          Button("{primary_label}", action: on_primary, tone: primary, size: small)
+        }
+      }
+    }
+  }
+}
+
+component AppStatusBarShell(app_name: String, badge_text: String, center_info: String, right_status: String) {
+  VStack(spacing: 0) {
+    Surface(padding: 0, spacing: 0, radius: 0, border: false, background: "#20242a") { Spacer }.frame(height: 1)
+    Surface(padding: 5, spacing: 0, radius: 0, border: false, background: "#0d1116") {
+      HStack(spacing: 10, align_items: center) {
+        HStack(spacing: 6, align_items: center) {
+          Surface(padding: 0, spacing: 0, radius: 4, border: false, background: "#5aa0e8") { Spacer }.frame(width: 7, height: 7)
+          Text(app_name, size: 12).weight(medium)
+        }
+        If(badge_text != "") {
+          Surface(padding: 3, spacing: 0, radius: 4, border: false, background: "#131b24") {
+            Caption("{badge_text}")
+          }
+        }
+        If(center_info != "") { Caption("{center_info}") }
+        Spacer
+        If(right_status != "") { Caption("{right_status}") }
+      }
+    }
+  }
+}
+
+component SidebarNavItem(label: String, active: Bool, on_press: Action) {
+  HitArea("amekit_sidebar_item", action: on_press) {
+    If(active) {
+      Surface(padding: 8, spacing: 0, radius: 8, border: false, background: "#20242a") {
+        Padding(horizontal: 6, vertical: 0) {
+          HStack(spacing: 8, align_items: center) {
+            Surface(padding: 0, spacing: 0, radius: 2, border: false, background: "#2fb246") { Spacer }.frame(width: 3, height: 18)
+            Text(label, size: 13).weight(medium)
+            Spacer
+          }
+        }
+      }
+    } else {
+      Surface(padding: 8, spacing: 0, radius: 8, border: false, background: "#1a1e25") {
+        Padding(horizontal: 6, vertical: 0) {
+          HStack(spacing: 8, align_items: center) {
+            Spacer.frame(width: 3, height: 18)
+            Text(label, size: 13)
+            Spacer
+          }
+        }
+      }
+    }
+  }
+}

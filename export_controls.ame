@@ -1,0 +1,24 @@
+app ExportControls {
+  window { title: "AmeKit · Export" size: 480, 300 min_size: 320, 260 }
+  theme dark;
+  bind destination: String = "";
+  bind status: String = "";
+  action edit_path;
+  action browse { destination = "Movies/scene-01.mp4"; }
+  action discard { status = "Cancelled"; }
+  action confirm { status = "Confirmed"; }
+  import "components/inputs.ame";
+  import "components/feedback.ame";
+  import "components/media.ame";
+  view {
+    Padding(12) {
+      VStack(spacing: 12) {
+        PathPickerRowWithHint(path: destination, hint: "Video output (.mp4)", btn_label: "Browse", on_change: edit_path, on_browse: browse)
+        TimecodeBadge(timecode: "00:01:03:14", fps_text: "29.97 fps")
+        TimecodeBadge(timecode: "00:01:03:14", fps_text: "")
+        ConfirmBar(prompt: "Replace the existing export file?", confirm_label: "Overwrite", cancel_label: "Back", on_accept: confirm, on_dismiss: discard)
+        Caption("{status}")
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+// Creative media & VFX studio components (Timecode HUD, Node Viewer bar,
+// Audio Channel Strip header, Color Scope bar). All interactive controls
+// accept `on_*: Action` parameters (AmeUI REQ-632).
+
+component TimecodeMonitorBar(timecode: String, resolution: String, zoom: String, on_fit: Action) {
+  Surface(padding: 6, spacing: 0, radius: 6, border: false, background: "#0d1116") {
+    HStack(spacing: 8, align_items: center) {
+      Surface(padding: 4, spacing: 0, radius: 4, border: false, background: "#20242a") {
+        Text(timecode, size: 12).weight(medium)
+      }
+      Caption("{resolution}")
+      Caption("·")
+      Caption("{zoom}")
+      Spacer
+      Button("Fit", action: on_fit, tone: ghost, size: small)
+    }
+  }
+}
+
+component NodeViewerToolbar(
+  live_on: Bool,
+  bypassed: Bool,
+  on_viewer1: Action,
+  on_viewer2: Action,
+  on_bypass: Action,
+  on_group: Action,
+  on_live: Action
+) {
+  Surface(padding: 5, spacing: 0, radius: 6, border: false, background: "#1a1e25") {
+    Wrap(item_spacing: 4, line_spacing: 4) {
+      Button("1", action: on_viewer1, tone: secondary, size: small)
+      Button("2", action: on_viewer2, tone: secondary, size: small)
+      If(bypassed) {
+        Button("Bypass", action: on_bypass, tone: primary, size: small)
+      } else {
+        Button("Bypass", action: on_bypass, tone: ghost, size: small)
+      }
+      Button("Group", action: on_group, tone: ghost, size: small)
+      If(live_on) {
+        Button("Live", action: on_live, tone: primary, size: small)
+      } else {
+        Button("Live", action: on_live, tone: ghost, size: small)
+      }
+    }
+  }
+}
+
+component AudioChannelStripHeader(
+  channel_name: String,
+  db_text: String,
+  muted: Bool,
+  solo: Bool,
+  on_mute: Action,
+  on_solo: Action
+) {
+  Surface(padding: 6, spacing: 0, radius: 6, border: false, background: "#1a1e25") {
+    HStack(spacing: 6, align_items: center) {
+      Text(channel_name, size: 12).weight(medium)
+      Caption("{db_text}")
+      Spacer
+      If(muted) {
+        Button("M", action: on_mute, tone: primary, size: small)
+      } else {
+        Button("M", action: on_mute, tone: ghost, size: small)
+      }
+      If(solo) {
+        Button("S", action: on_solo, tone: primary, size: small)
+      } else {
+        Button("S", action: on_solo, tone: ghost, size: small)
+      }
+    }
+  }
+}
+
+component ColorScopeToolbar(mode_label: String, on_prev: Action, on_next: Action, on_reset: Action) {
+  Surface(padding: 5, spacing: 0, radius: 6, border: false, background: "#1a1e25") {
+    HStack(spacing: 6, align_items: center) {
+      IconButton("chevron_left", action: on_prev, tone: ghost, size: small)
+      Text(mode_label, size: 12).weight(medium)
+      IconButton("chevron_right", action: on_next, tone: ghost, size: small)
+      Spacer
+      Button("Reset", action: on_reset, tone: ghost, size: small)
+    }
+  }
+}

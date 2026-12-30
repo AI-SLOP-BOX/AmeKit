@@ -1,0 +1,8 @@
+// Sample Nami userChrome override
+--nami-accent: #0095F6;
+--nami-surface: #F6F5F0;
+--nami-radius: 14px;
+--nami-font-scale: 1.0;
+--nami-toolbar-side: right;
+hide_labels: false;
+auto_hide_bar: true;

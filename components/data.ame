@@ -1,0 +1,63 @@
+component FileAssetRow(name: String, kind_badge: String, detail_text: String, action_label: String, on_select: Action, on_action: Action) {
+  Surface(padding: 6, spacing: 0, radius: 6, border: false, background: "#1a1e25") {
+    HStack(spacing: 8, align_items: center) {
+      Surface(padding: 3, spacing: 0, radius: 4, border: false, background: "#20242a") {
+        Caption("{kind_badge}")
+      }
+      Grow(1) {
+        VStack(spacing: 2) {
+          Button("{name}", action: on_select, tone: ghost, size: small)
+          If(detail_text != "") { Caption("{detail_text}") }
+        }
+      }
+      If(action_label != "") {
+        Button("{action_label}", action: on_action, tone: primary, size: small)
+      }
+    }
+  }
+}
+
+component TaskProgressCard(title: String, status_text: String, progress_pct: Int, is_running: Bool, on_cancel: Action) {
+  Card(padding: 12, spacing: 8) {
+    VStack(spacing: 6) {
+      HStack(spacing: 8, align_items: center) {
+        Text(title, size: 14).weight(medium)
+        Spacer
+        If(is_running) {
+          Button("中止", action: on_cancel, tone: destructive, size: small)
+        }
+      }
+      ProgressBar(progress_pct)
+      Caption("{status_text}")
+    }
+  }
+}
+
+component ActivityLogRow(title: String, timestamp: String, detail: String) {
+  Surface(padding: 8, spacing: 0, radius: 6, border: false, background: "#1a1e25") {
+    VStack(spacing: 3) {
+      HStack(spacing: 8, align_items: center) {
+        Surface(padding: 0, spacing: 0, radius: 4, border: false, background: "#5aa0e8") { Spacer }.frame(width: 6, height: 6)
+        Text(title, size: 12).weight(medium)
+        Spacer
+        Caption("{timestamp}")
+      }
+      If(detail != "") { Caption("{detail}") }
+    }
+  }
+}
+
+component DataTableRow(primary: String, secondary: String, status: String, on_press: Action) {
+  Surface(padding: 8, spacing: 0, radius: 6, border: false, background: "#1a1e25") {
+    HStack(spacing: 10, align_items: center) {
+      Grow(1) {
+        VStack(spacing: 2) {
+          Text(primary, size: 12).weight(medium)
+          If(secondary != "") { Caption("{secondary}") }
+        }
+      }
+      If(status != "") { Badge("{status}", tone: neutral) }
+      Button("開く", action: on_press, tone: ghost, size: small)
+    }
+  }
+}

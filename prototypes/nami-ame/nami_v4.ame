@@ -1,0 +1,57 @@
+// Nami v4: restrained radii, borderless subtle surfaces, no double-nested TextField.
+app Nami {
+  window { title: "Nami" size: 390, 844 min_size: 320, 560 }
+  theme dark;
+
+  bind url: String = "";
+  action navigate_url;
+  action go_home;
+  action open_tabs;
+  action open_history;
+  action open_menu;
+
+  view {
+    Padding(16) {
+      VStack(spacing: 12) {
+        // Subtle tab preview surface (restrained 12px radius, borderless)
+        Surface(background: "#1B1F2B", border: false, radius: 12) {
+          Padding(16) {
+            VStack(spacing: 6) {
+              Caption("Nami")
+              Title("新しいタブ")
+            }
+          }
+        }
+
+        // Single clean search bar (wrapped in HStack to avoid #1059 vertical stretch)
+        HStack(spacing: 0) {
+          Grow(1) {
+            TextField(url, "検索または URL を入力", action: navigate_url)
+          }
+        }
+
+        // Subtle suggestion row
+        Surface(background: "#181B24", border: false, radius: 10) {
+          Padding(12) {
+            Caption("検索候補がここに表示されます")
+          }
+        }
+
+        // Push bottom bar to the bottom edge of 390x844
+        Spacer
+
+        // Clean bottom bar without Spacer crushing trailing button
+        Surface(background: "#1B1F2B", border: false, radius: 14) {
+          Padding(6) {
+            HStack(spacing: 6) {
+              Button("ホーム", action: go_home, tone: ghost)
+              Button("タブ", action: open_tabs, tone: ghost)
+              Button("履歴", action: open_history, tone: ghost)
+              Button("メニュー", action: open_menu, tone: primary)
+            }
+          }
+        }
+      }
+    }
+  }
+}

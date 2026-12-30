@@ -1,0 +1,93 @@
+// Mobile-first and touch-friendly AmeKit components (>= 44px touch targets).
+
+component MobileTopBar(title: String, back_label: String, has_back: Bool, action_label: String, on_back: Action, on_action: Action) {
+  Surface(padding: 10, spacing: 8, radius: 10, border: false, background: "#1a1e25") {
+    HStack(spacing: 8, align_items: center) {
+      If(has_back) {
+        Button("{back_label}", action: on_back, tone: ghost, size: regular)
+      }
+      Grow(1) {
+        Text(title, size: 15).weight(medium)
+      }
+      If(action_label != "") {
+        Button("{action_label}", action: on_action, tone: primary, size: regular)
+      }
+    }
+  }
+}
+
+component MobileBottomBar(first_label: String, second_label: String, third_label: String, active_index: Int, on_first: Action, on_second: Action, on_third: Action) {
+  Surface(padding: 8, spacing: 0, radius: 14, border: false, background: "#0d1116") {
+    HStack(spacing: 8, align_items: center) {
+      Grow(1) {
+        If(active_index == 0) {
+          Button("{first_label}", action: on_first, tone: primary, size: regular)
+        } else {
+          Button("{first_label}", action: on_first, tone: ghost, size: regular)
+        }
+      }
+      Grow(1) {
+        If(active_index == 1) {
+          Button("{second_label}", action: on_second, tone: primary, size: regular)
+        } else {
+          Button("{second_label}", action: on_second, tone: ghost, size: regular)
+        }
+      }
+      Grow(1) {
+        If(active_index == 2) {
+          Button("{third_label}", action: on_third, tone: primary, size: regular)
+        } else {
+          Button("{third_label}", action: on_third, tone: ghost, size: regular)
+        }
+      }
+    }
+  }
+}
+
+component MobileSheetCard(title: String, subtitle: String, close_label: String, on_close: Action) {
+  Surface(padding: 14, spacing: 10, radius: 16, border: false, background: "#1a1e25") {
+    VStack(spacing: 10) {
+      Center {
+        Surface(padding: 0, spacing: 0, radius: 3, border: false, background: "#2a2f38") { Spacer }.frame(width: 40, height: 4)
+      }
+      HStack(spacing: 8, align_items: center) {
+        Grow(1) {
+          VStack(spacing: 2) {
+            Text(title, size: 14).weight(medium)
+            If(subtitle != "") { Caption("{subtitle}") }
+          }
+        }
+        Button("{close_label}", action: on_close, tone: ghost, size: regular)
+      }
+    }
+  }
+}
+
+component SwipeActionRow(title: String, subtitle: String, action_label: String, on_tap: Action, on_action: Action) {
+  Surface(padding: 10, spacing: 8, radius: 10, border: false, background: "#1a1e25") {
+    HStack(spacing: 10, align_items: center) {
+      Grow(1) {
+        HitArea("swipe_row_tap", action: on_tap) {
+          VStack(spacing: 2) {
+            Text(title, size: 13).weight(medium)
+            If(subtitle != "") { Caption("{subtitle}") }
+          }
+        }
+      }
+      Button("{action_label}", action: on_action, tone: secondary, size: regular)
+    }
+  }
+}
+
+component DrawerNavItem(label: String, badge: String, active: Bool, on_tap: Action) {
+  If(active) {
+    Surface(padding: 10, spacing: 8, radius: 10, border: false, background: "#20242a") {
+      HStack(spacing: 8, align_items: center) {
+        Grow(1) { Text(label, size: 13).weight(medium) }
+        If(badge != "") { Badge("{badge}", tone: primary) }
+      }
+    }
+  } else {
+    Button("{label}", action: on_tap, tone: ghost, size: regular)
+  }
+}

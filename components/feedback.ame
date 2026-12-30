@@ -1,0 +1,86 @@
+// Each instance receives host callbacks through its Action parameters.
+
+component InlineBanner(message: String) {
+  Surface(padding: 8, spacing: 0, radius: 6, border: false, background: "#131b24") {
+    Padding(horizontal: 6, vertical: 0) {
+      HStack(spacing: 8, align_items: center) {
+        Text(message, size: 12)
+        Spacer
+      }
+    }
+  }
+}
+
+component ConfirmBar(prompt: String, confirm_label: String, cancel_label: String, on_accept: Action, on_dismiss: Action) {
+  Surface(padding: 8, spacing: 0, radius: 6, border: false, background: "#231518") {
+    Wrap(item_spacing: 12, line_spacing: 6) {
+      Text(prompt, size: 12)
+      HStack(spacing: 8, align_items: center) {
+        Button("{cancel_label}", action: on_dismiss, tone: ghost, size: small)
+        Button("{confirm_label}", action: on_accept, tone: destructive, size: small)
+      }
+    }
+  }
+}
+
+component MediaTransportRow(playing: Bool, status_text: String, on_prev: Action, on_play_pause: Action, on_next: Action) {
+  Card(padding: 12, spacing: 8) {
+    VStack(spacing: 8) {
+      Center { Caption("{status_text}") }
+      Center {
+        HStack(spacing: 12, align_items: center) {
+          IconButton("previous", action: on_prev, tone: ghost, size: small)
+          If(playing) {
+            IconButton("pause", action: on_play_pause, tone: primary, size: small)
+          } else {
+            IconButton("play", action: on_play_pause, tone: primary, size: small)
+          }
+          IconButton("next", action: on_next, tone: ghost, size: small)
+        }
+      }
+    }
+  }
+}
+
+component InspectorCardHeader(title: String, action_label: String, on_action: Action) {
+  Surface(padding: 6, spacing: 0, radius: 4, border: false, background: "#1a1e25") {
+    HStack(spacing: 8, align_items: center) {
+      Text(title, size: 14).weight(medium)
+      Spacer
+      If(action_label != "") {
+        Button("{action_label}", action: on_action, tone: secondary, size: small)
+      }
+    }
+  }
+}
+
+component ToastNoticeCard(title: String, message: String, action_label: String, on_action: Action, on_dismiss: Action) {
+  Surface(padding: 12, spacing: 8, radius: 10, border: false, background: "#1a1e25") {
+    HStack(spacing: 10, align_items: center) {
+      Grow(1) {
+        VStack(spacing: 2) {
+          Text(title, size: 12).weight(medium)
+          If(message != "") { Caption("{message}") }
+        }
+      }
+      If(action_label != "") {
+        Button("{action_label}", action: on_action, tone: primary, size: small)
+      }
+      IconButton("close", action: on_dismiss, tone: ghost, size: small)
+    }
+  }
+}
+
+component InfoHintStrip(hint_text: String, shortcut: String) {
+  Surface(padding: 8, spacing: 8, radius: 8, border: false, background: "#0d1116") {
+    HStack(spacing: 8, align_items: center) {
+      Badge("INFO", tone: neutral)
+      Grow(1) { Caption("{hint_text}") }
+      If(shortcut != "") {
+        Surface(padding: 4, spacing: 0, radius: 5, border: false, background: "#20242a") {
+          Padding(horizontal: 4, vertical: 0) { Text(shortcut, size: 10).weight(medium) }
+        }
+      }
+    }
+  }
+}

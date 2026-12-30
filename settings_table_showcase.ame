@@ -1,0 +1,71 @@
+// Showcase for AmeKit's modern settings, data table, job monitor, and metric tiles.
+
+app AmeKitSettingsTableShowcase {
+  window {
+    title: "AmeKit Settings & Data Table Showcase"
+    size: 920, 740
+    min_size: 480, 360
+  }
+  theme {
+    mode: dark;
+    background: "#0d1116";
+    surface: "#1a1e25";
+    surface_border: "#252a33";
+    text: "#e6e8ec";
+    secondary_text: "#9ba1a9";
+    placeholder_text: "#6d6f75";
+    input_background: "#161a20";
+    input_border: "#2a2f38";
+    accent: "#6d6f75";
+    panel_radius: 10;
+    control_radius: 6;
+    input_radius: 6;
+    body_font_size: 13;
+    title_font_size: 16;
+    caption_font_size: 11;
+  }
+
+  bind auto_save: Bool = true;
+
+  action on_toggle_save { auto_save = !auto_save; }
+  action on_cycle_theme {}
+  action on_reset_cache {}
+  action on_danger {}
+  action on_open_row {}
+  action on_prev {}
+  action on_next {}
+
+  import "components/layout.ame";
+  import "components/settings.ame";
+  import "components/table.ame";
+
+  view {
+    Padding(18) {
+      VStack(spacing: 12) {
+        HStack(spacing: 12, align_items: center) {
+          Grow(1) { MetricTile(label: "ビルド時間", value: "1.42s", delta: "-18%") }
+          Grow(1) { MetricTile(label: "メモリ使用", value: "184 MB", delta: "+2%") }
+          Grow(1) { MetricTile(label: "テスト通過", value: "2,513", delta: "100%") }
+        }
+
+        LabeledDivider(label: "設定")
+        SettingsSectionHeader(title: "外観とワークスペース", subtitle: "全アプリ共通の表示と保存ルール")
+        SettingsRowSwitch(title: "自動保存", description: "編集後すぐにローカルへ書き込みます", enabled: auto_save, on_toggle: on_toggle_save)
+        SettingsRowChoice(title: "カラーテーマ", description: "システム設定と連動することもできます", value_label: "Obsidian Dark", on_cycle: on_cycle_theme)
+        SettingsRowAction(title: "キャッシュ管理", description: "プレビュー生成物を再構築します", action_label: "クリア", on_press: on_reset_cache)
+        DangerZoneRow(title: "設定を初期化", description: "すべてのカスタムトークンを既定値へ戻します", button_label: "初期化", on_press: on_danger)
+
+        LabeledDivider(label: "テーブル・ジョブ")
+        TableHeaderRow(col1: "コンポーネント", col2: "カテゴリ", col3: "更新", col4: "状態")
+        VStack(spacing: 4) {
+          TableDataRow(c1: "CommandComposerBox", c2: "agent", c3: "今日", c4: "OK", on_open: on_open_row)
+          TableDataRow(c1: "MiniPlayerBar", c2: "library", c3: "今日", c4: "OK", on_open: on_open_row)
+          TableDataRow(c1: "ConfirmSheetCard", c2: "dialogs", c3: "今日", c4: "OK", on_open: on_open_row)
+        }
+        JobStatusRow(name: "AmeKit Snapshot Suite", status_text: "完了 32/32", progress: 100, ok: true)
+        JobStatusRow(name: "Light Mode Icon Audit", status_text: "進行中 64%", progress: 64, ok: false)
+        PaginationBar(summary: "1–3 / 52 件", on_prev: on_prev, on_next: on_next)
+      }
+    }
+  }
+}

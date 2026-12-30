@@ -1,0 +1,93 @@
+// Each instance receives host callbacks through its Action parameters.
+
+component UnifiedSearchBar(query: String, shortcut: String, on_change: Action, on_shortcut: Action) {
+  Surface(padding: 6, spacing: 0, radius: 18, border: false, background: "#20242a") {
+    Padding(horizontal: 8, vertical: 0) {
+      HStack(spacing: 8, align_items: center) {
+        Icon("search", 14)
+        // Placeholder text must be a string literal today (AmeUI REQ-633).
+        Grow(1) { TextField(query, "検索、またはコマンドを入力...", action: on_change) }
+        If(shortcut != "") {
+          HitArea("search_shortcut", action: on_shortcut) {
+            Surface(padding: 4, spacing: 0, radius: 5, border: false, background: "#2a2f38") {
+              Text(shortcut, size: 10)
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+component PillActionButton(label: String, on_press: Action) {
+  HitArea("amekit_pill_action", action: on_press) {
+    Surface(padding: 8, spacing: 0, radius: 18, border: false, background: "#20242a") {
+      Padding(horizontal: 12, vertical: 0) {
+        Center { Text(label, size: 13).weight(medium) }
+      }
+    }
+  }
+}
+
+component PathPickerRow(path: String, btn_label: String, on_change: Action, on_browse: Action) {
+  HStack(spacing: 8, align_items: center) {
+    // Placeholder text must be a string literal today (AmeUI REQ-633).
+    Grow(1) { TextField(path, "パスを入力", action: on_change) }
+    Button("{btn_label}", action: on_browse, tone: secondary, size: small)
+  }
+}
+
+// Supply the translated placeholder and button label independently.
+component PathPickerRowWithHint(path: String, hint: String, btn_label: String, on_change: Action, on_browse: Action) {
+  HStack(spacing: 8, align_items: center) {
+    Grow(1) { TextField(path, "{hint}", action: on_change) }
+    Button("{btn_label}", action: on_browse, tone: secondary, size: small)
+  }
+}
+
+component NumberStepperRow(label: String, value_text: String, on_dec: Action, on_inc: Action) {
+  HStack(spacing: 6, align_items: center) {
+    Text(label, size: 13)
+    Spacer
+    IconButton("minus", action: on_dec, tone: ghost, size: small)
+    Surface(padding: 4, spacing: 0, radius: 5, border: false, background: "#1a1e25") {
+      Padding(horizontal: 8, vertical: 0) {
+        Center { Text(value_text, size: 12) }
+      }
+    }
+    IconButton("add", action: on_inc, tone: ghost, size: small)
+  }
+}
+
+component IconSliderPill(value: Float, on_change: Action) {
+  Surface(padding: 8, spacing: 0, radius: 16, border: false, background: "#20242a") {
+    Padding(horizontal: 6, vertical: 0) {
+      HStack(spacing: 10, align_items: center) {
+        Icon("light", 14)
+        Grow(1) { Slider(value, min: 0.0, max: 100.0, action: on_change).a11y_label("レベル調整") }
+        Icon("light", 16)
+      }
+    }
+  }
+}
+
+component FilterChip(label: String, selected: Bool, on_toggle: Action) {
+  If(selected) {
+    Button("{label}", action: on_toggle, tone: primary, size: small)
+  } else {
+    Button("{label}", action: on_toggle, tone: secondary, size: small)
+  }
+}
+
+component SmartInputBar(value: String, placeholder: String, submit_label: String, on_change: Action, on_submit: Action) {
+  Surface(padding: 8, spacing: 0, radius: 10, border: false, background: "#1a1e25") {
+    HStack(spacing: 8, align_items: center) {
+      Grow(1) { TextField(value, "{placeholder}", action: on_change) }
+      If(value == "") {
+        Button("{submit_label}", action: on_submit, tone: ghost, size: small, disabled: true)
+      } else {
+        Button("{submit_label}", action: on_submit, tone: primary, size: small)
+      }
+    }
+  }
+}

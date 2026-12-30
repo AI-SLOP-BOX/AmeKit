@@ -1,0 +1,49 @@
+// Interactive components take `on_*: Action` parameters (AmeUI REQ-632);
+// the host passes a declared action name at each call site.
+
+component ModalCardHeader(title: String, subtitle: String, on_close: Action) {
+  HStack(spacing: 8, align_items: center) {
+    Grow(1) {
+      VStack(spacing: 2) {
+        Text(title, size: 16).weight(semibold)
+        If(subtitle != "") { Caption("{subtitle}") }
+      }
+    }
+    Button("閉じる", action: on_close, tone: ghost, size: small)
+  }
+}
+
+component ConfirmDialogCard(title: String, message: String, confirm_label: String, cancel_label: String, on_confirm: Action, on_cancel: Action) {
+  Card(padding: 16, spacing: 12) {
+    VStack(spacing: 10) {
+      Text(title, size: 16).weight(semibold)
+      Caption("{message}")
+      HStack(spacing: 8, align_items: center) {
+        Spacer
+        Button("{cancel_label}", action: on_cancel, tone: ghost, size: small)
+        Button("{confirm_label}", action: on_confirm, tone: destructive, size: small)
+      }
+    }
+  }
+}
+
+component GuideTourCard(step_badge: String, title: String, body: String, on_close: Action, on_prev: Action, on_next: Action) {
+  Card(padding: 14, spacing: 10) {
+    VStack(spacing: 8) {
+      HStack(spacing: 8, align_items: center) {
+        Surface(padding: 3, spacing: 0, radius: 4, border: false, background: "#211c12") {
+          Caption("{step_badge}")
+        }
+        Text(title, size: 14).weight(medium)
+        Spacer
+        Button("✕", action: on_close, tone: ghost, size: small)
+      }
+      Caption("{body}")
+      HStack(spacing: 8, align_items: center) {
+        Spacer
+        Button("戻る", action: on_prev, tone: ghost, size: small)
+        Button("次へ →", action: on_next, tone: primary, size: small)
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+component FeatureActionCard(title: String, subtitle: String, cta_label: String, on_press: Action) {
+  HitArea("amekit_feature_action", action: on_press) {
+    Card(padding: 12, spacing: 6) {
+      HStack(spacing: 12, align_items: center) {
+        Grow(1) {
+          VStack(spacing: 3) {
+            Text(title, size: 15).weight(medium)
+            Caption("{subtitle}")
+          }
+        }
+        Button("{cta_label}", action: on_press, tone: primary, size: small)
+      }
+    }
+  }
+}
+
+component StatMetricCard(label: String, value_text: String, badge_text: String) {
+  Card(padding: 12, spacing: 6) {
+    VStack(spacing: 4) {
+      HStack(spacing: 6, align_items: center) {
+        Caption("{label}")
+        Spacer
+        If(badge_text != "") {
+          Surface(padding: 3, spacing: 0, radius: 4, border: false, background: "#131b24") {
+            Caption("{badge_text}")
+          }
+        }
+      }
+      Text(value_text, size: 18).weight(semibold)
+    }
+  }
+}
+
+component ShortcutHintRow(action_name: String, keys: String) {
+  HStack(spacing: 8, align_items: center) {
+    Text(action_name, size: 12)
+    Spacer
+    Surface(padding: 4, spacing: 0, radius: 5, border: false, background: "#20242a") {
+      Padding(horizontal: 4, vertical: 0) {
+        Text(keys, size: 10).weight(medium)
+      }
+    }
+  }
+}
+
+component StepProgressHeader(step_badge: String, title: String, progress_pct: Int) {
+  VStack(spacing: 6) {
+    HStack(spacing: 8, align_items: center) {
+      Surface(padding: 3, spacing: 0, radius: 4, border: false, background: "#131b24") {
+        Caption("{step_badge}")
+      }
+      Text(title, size: 15).weight(medium)
+      Spacer
+    }
+    ProgressBar(progress_pct)
+  }
+}

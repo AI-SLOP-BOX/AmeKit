@@ -1,0 +1,64 @@
+// Modern dialog, toast, shortcut, and empty-state components (Obsidian tokens).
+// Each instance receives host callbacks through its Action parameters.
+
+component ToastNotice(status_label: String, message: String, on_dismiss: Action) {
+  Surface(padding: 10, spacing: 0, radius: 10, border: false, background: "#1a1e25") {
+    HStack(spacing: 10, align_items: center) {
+      Surface(padding: 0, spacing: 0, radius: 2, border: false, background: "#2fb246") { Spacer }.frame(width: 2, height: 18)
+      Text(status_label, size: 12).weight(medium)
+      Grow(1) { Caption("{message}") }
+      IconButton("close", action: on_dismiss, tone: ghost, size: small)
+    }
+  }
+}
+
+component ToastErrorNotice(status_label: String, message: String, retry_label: String, on_retry: Action) {
+  Surface(padding: 10, spacing: 0, radius: 10, border: false, background: "#231518") {
+    HStack(spacing: 10, align_items: center) {
+      Surface(padding: 0, spacing: 0, radius: 2, border: false, background: "#e05a65") { Spacer }.frame(width: 2, height: 18)
+      Text(status_label, size: 12).weight(medium)
+      Grow(1) { Caption("{message}") }
+      Button("{retry_label}", action: on_retry, tone: destructive, size: small)
+    }
+  }
+}
+
+component ShortcutCheatRow(label: String, keys: String) {
+  HStack(spacing: 10, align_items: center) {
+    Grow(1) { Text(label, size: 12) }
+    Surface(padding: 4, spacing: 0, radius: 5, border: false, background: "#20242a") {
+      Padding(horizontal: 4, vertical: 0) {
+        Text(keys, size: 11).weight(medium)
+      }
+    }
+  }
+}
+
+component ConfirmSheetCard(title: String, body: String, cancel_label: String, confirm_label: String, on_cancel: Action, on_confirm: Action) {
+  Surface(padding: 16, spacing: 12, radius: 12, border: false, background: "#1a1e25") {
+    VStack(spacing: 12) {
+      VStack(spacing: 4) {
+        Text(title, size: 15).weight(medium)
+        Caption("{body}")
+      }
+      HStack(spacing: 8, align_items: center) {
+        Spacer
+        Button("{cancel_label}", action: on_cancel, tone: secondary, size: small)
+        Button("{confirm_label}", action: on_confirm, tone: destructive, size: small)
+      }
+    }
+  }
+}
+
+component EmptyFilterCard(title: String, hint: String, action_label: String, on_action: Action) {
+  Surface(padding: 20, spacing: 10, radius: 12, border: false, background: "#1a1e25") {
+    Center {
+      VStack(spacing: 8) {
+        Icon("search", 20)
+        Text(title, size: 14).weight(medium)
+        Caption("{hint}")
+        Button("{action_label}", action: on_action, tone: secondary, size: small)
+      }
+    }
+  }
+}

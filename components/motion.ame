@@ -1,0 +1,67 @@
+// Motion and animated disclosure components for AmeKit.
+
+component AccordionSection(title: String, badge: String, body_text: String, expanded: Bool, on_toggle: Action) {
+  Surface(padding: 10, spacing: 8, radius: 10, border: false, background: "#1a1e25") {
+    VStack(spacing: 8) {
+      HStack(spacing: 8, align_items: center) {
+        Grow(1) {
+          Text(title, size: 13).weight(medium)
+        }
+        If(badge != "") {
+          Badge("{badge}", tone: neutral)
+        }
+        If(expanded) {
+          Button("閉じる", action: on_toggle, tone: ghost, size: small)
+        } else {
+          Button("開く", action: on_toggle, tone: ghost, size: small)
+        }
+      }
+      If(expanded) {
+        Surface(padding: 10, spacing: 0, radius: 8, border: false, background: "#20242a") {
+          Text(body_text, size: 12)
+        }
+      }
+    }
+  }
+}
+
+component SpringActionCard(title: String, subtitle: String, badge_text: String, cta_label: String, on_press: Action) {
+  Card(padding: 14, spacing: 8, hover_duration_ms: 200, hover_easing: ease_out_back, hover_elevation: 6.0, hover_scale: 1.02) {
+    HStack(spacing: 10, align_items: center) {
+      Grow(1) {
+        VStack(spacing: 3) {
+          HStack(spacing: 6, align_items: center) {
+            Text(title, size: 14).weight(medium)
+            If(badge_text != "") { Badge("{badge_text}", tone: primary) }
+          }
+          If(subtitle != "") { Caption("{subtitle}") }
+        }
+      }
+      Button("{cta_label}", action: on_press, tone: primary, size: small)
+    }
+  }
+}
+
+component CollapsibleTipBox(title: String, detail: String, open: Bool, on_toggle: Action) {
+  Surface(padding: 10, spacing: 6, radius: 8, border: false, background: "#1a1e25") {
+    VStack(spacing: 6) {
+      HStack(spacing: 8, align_items: center) {
+        Badge("TIP", tone: primary)
+        Grow(1) { Text(title, size: 12).weight(medium) }
+        Button("切替", action: on_toggle, tone: ghost, size: small)
+      }
+      If(open) {
+        Caption("{detail}")
+      }
+    }
+  }
+}
+
+component AnimatedFadeBanner(title: String, message: String, alpha: Float) {
+  Surface(padding: 10, spacing: 4, radius: 10, border: false, background: "#131b24") {
+    VStack(spacing: 2) {
+      Text(title, size: 13).weight(medium)
+      Caption("{message}")
+    }
+  }.opacity(alpha).animate(duration_ms: 240, easing: ease_out_cubic)
+}

@@ -1,0 +1,64 @@
+component SegmentedBar(first_active: Bool, first_label: String, second_label: String, on_first: Action, on_second: Action) {
+  Surface(padding: 3, spacing: 0, radius: 6, border: false, background: "#0d1116") {
+    If(first_active) {
+      HStack(spacing: 2, align_items: center) {
+        Button("{first_label}", action: on_first, tone: primary, size: small)
+        Button("{second_label}", action: on_second, tone: ghost, size: small)
+      }
+    } else {
+      HStack(spacing: 2, align_items: center) {
+        Button("{first_label}", action: on_first, tone: ghost, size: small)
+        Button("{second_label}", action: on_second, tone: primary, size: small)
+      }
+    }
+  }
+}
+
+component BreadcrumbBar(root_label: String, current_label: String, has_parent: Bool, on_up: Action) {
+  If(has_parent) {
+    HStack(spacing: 4, align_items: center) {
+      Button("{root_label}", action: on_up, icon: "arrow_up", tone: ghost, size: small)
+      Caption("›")
+      Text(current_label, size: 13).weight(medium)
+      Spacer
+    }
+  } else {
+    HStack(spacing: 6, align_items: center) {
+      Text(root_label, size: 13).weight(medium)
+      Spacer
+    }.frame(height: 28)
+  }
+}
+
+component StatusBadge(label: String) {
+  Surface(padding: 4, spacing: 0, radius: 10, border: false, background: "#1a1e25") {
+    Padding(horizontal: 6, vertical: 0) {
+      HStack(spacing: 6, align_items: center) {
+        Surface(padding: 0, spacing: 0, radius: 4, border: false, background: "#2fb246") { Spacer }.frame(width: 7, height: 7)
+        Caption("{label}")
+      }
+    }
+  }
+}
+
+component KbdCap(keys: String) {
+  Surface(padding: 4, spacing: 0, radius: 5, border: false, background: "#20242a") {
+    Padding(horizontal: 4, vertical: 0) {
+      Text(keys, size: 10).weight(medium)
+    }
+  }
+}
+
+component SettingsCategoryRow(badge: String, label: String, active: Bool, on_select: Action) {
+  If(active) {
+    Surface(padding: 8, spacing: 0, radius: 6, border: false, background: "#20242a") {
+      HStack(spacing: 8, align_items: center) {
+        Surface(padding: 0, spacing: 0, radius: 4, border: false, background: "#2fb246") { Spacer }.frame(width: 6, height: 6)
+        Grow(1) { Text(label, size: 12).weight(medium) }
+        If(badge != "") { Badge("{badge}", tone: neutral) }
+      }
+    }
+  } else {
+    Button("{label}", action: on_select, tone: ghost, size: small)
+  }
+}

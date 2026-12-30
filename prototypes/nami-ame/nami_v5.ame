@@ -1,0 +1,61 @@
+// Nami v6: stripped down to strict minimal UI guidelines.
+app Nami {
+  window { title: "Nami" size: 390, 844 min_size: 320, 560 }
+  theme light;
+
+  bind url: String = "";
+  action navigate_url;
+  action go_home;
+  action open_tabs;
+  action open_history;
+  action open_menu;
+  action switch_personal;
+  action switch_work;
+
+  view {
+    Surface(background: "#F5F2EB", border: false, radius: 0) {
+      Padding(16) {
+        VStack(spacing: 16) {
+          // Single-axis header with workspace switch
+          HStack(spacing: 8) {
+            Title("Nami")
+            Spacer
+            Button("個人", action: switch_personal, tone: secondary)
+            Button("仕事", action: switch_work, tone: ghost)
+          }
+
+          // Dominant element: clean active tab surface (no eyebrow, no middot, no filler sublabel)
+          Surface(background: "#FFFFFF", border: false, radius: 14) {
+            Padding(20) {
+              VStack(spacing: 8) {
+                Title("新しいタブ")
+              }
+            }
+          }
+
+          // Single clean search input (no sublabel, HStack + Grow(1) avoids #1059)
+          HStack(spacing: 0) {
+            Grow(1) {
+              TextField(url, "検索または URL を入力", action: navigate_url)
+            }
+          }
+
+          // Pin navigation bar to bottom edge
+          Spacer
+
+          // Bottom navigation bar (exactly 1 filled primary button)
+          Surface(background: "#FFFFFF", border: false, radius: 14) {
+            Padding(2) {
+              HStack(spacing: 2) {
+                Button("ホーム", action: go_home, tone: ghost)
+                Button("タブ", action: open_tabs, tone: ghost)
+                Button("履歴", action: open_history, tone: ghost)
+                Button("設定", action: open_menu, tone: primary)
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

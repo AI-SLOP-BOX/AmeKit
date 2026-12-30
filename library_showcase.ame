@@ -1,0 +1,65 @@
+app AmeKitLibraryShowcase {
+  window {
+    title: "AmeKit Library & Mini Player Showcase"
+    size: 860, 680
+    min_size: 480, 360
+  }
+  theme {
+    mode: dark;
+    background: "#0d1116";
+    surface: "#1a1e25";
+    surface_border: "#252a33";
+    text: "#e6e8ec";
+    secondary_text: "#9ba1a9";
+    placeholder_text: "#6d6f75";
+    input_background: "#161a20";
+    input_border: "#2a2f38";
+    accent: "#6d6f75";
+    panel_radius: 10;
+    control_radius: 6;
+    input_radius: 6;
+    body_font_size: 13;
+    title_font_size: 16;
+    caption_font_size: 11;
+  }
+
+  action on_play {}
+  action on_more {}
+  action on_prev {}
+  action on_next {}
+  action on_open {}
+
+  import "components/layout.ame";
+  import "components/library.ame";
+
+  view {
+    Padding(18) {
+      VStack(spacing: 14) {
+        LabeledDivider(label: "コレクション棚")
+        HStack(spacing: 12, align_items: center) {
+          Grow(1) { AlbumArtCard(title: "Night Sketches", subtitle: "Sample Artist · 12 Tracks", on_open: on_open) }
+          Grow(1) { AlbumArtCard(title: "Glass Horizon", subtitle: "Studio Demo · 8 Tracks", on_open: on_open) }
+          Grow(1) { AlbumArtCard(title: "Quiet Loops", subtitle: "Archive · 16 Tracks", on_open: on_open) }
+        }
+
+        LabeledDivider(label: "再生キュー")
+        VStack(spacing: 4) {
+          QueueTrackRowActive(title: "Midnight Drift", artist: "Sample Artist", duration: "3:58", on_more: on_more)
+          QueueTrackRow(index_text: "02", title: "Clear Morning", artist: "Sample Artist", duration: "4:29", on_play: on_play, on_more: on_more)
+          QueueTrackRow(index_text: "03", title: "Dusk Signal", artist: "Sample Artist", duration: "3:18", on_play: on_play, on_more: on_more)
+        }
+
+        LabeledDivider(label: "歌詞パネル")
+        Surface(padding: 8, spacing: 2, radius: 10, border: false, background: "#1a1e25") {
+          VStack(spacing: 2) {
+            LyricLineRow(text: "前のフレーズは静かに引く", active: false)
+            LyricLineRow(text: "いま歌われている行だけが明るく立つ", active: true)
+            LyricLineRow(text: "次のフレーズをほどよい距離で待つ", active: false)
+          }
+        }
+
+        MiniPlayerBar(title: "Midnight Drift", artist: "Sample Artist", elapsed: "0:35", on_prev: on_prev, on_play: on_play, on_next: on_next)
+      }
+    }
+  }
+}

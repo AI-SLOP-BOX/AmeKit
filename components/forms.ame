@@ -1,0 +1,48 @@
+// Interactive components bind to canonical AmeKit action names declared by the
+// host app (AmeUI has no Action-typed component parameters; see REQ-632).
+
+component ToggleRow(label: String, subtitle: String, checked: Bool, on_change: Action) {
+  Surface(padding: 8, spacing: 0, radius: 6, border: false, background: "#1a1e25") {
+    HStack(spacing: 10, align_items: center) {
+      Grow(1) {
+        VStack(spacing: 2) {
+          Text(label, size: 13).weight(medium)
+          If(subtitle != "") { Caption("{subtitle}") }
+        }
+      }
+      Checkbox("", checked, action: on_change).a11y_label("{label}")
+    }
+  }
+}
+
+component UnitSliderRow(label: String, value: Float, unit_text: String, on_change: Action) {
+  HStack(spacing: 8, align_items: center) {
+    Text(label, size: 13).frame(width: 96)
+    Grow(1) { Slider(value, min: 0.0, max: 100.0, action: on_change).a11y_label("{label}") }
+    Caption("{unit_text}").frame(width: 44)
+  }
+}
+
+component ReadOnlyCopyRow(label: String, value_text: String, on_copy: Action) {
+  Surface(padding: 6, spacing: 0, radius: 6, border: false, background: "#1a1e25") {
+    HStack(spacing: 8, align_items: center) {
+      Caption("{label}")
+      Grow(1) { Text(value_text, size: 12) }
+      Button("コピー", action: on_copy, tone: ghost, size: small)
+    }
+  }
+}
+
+component DangerActionRow(title: String, subtitle: String, btn_label: String, on_press: Action) {
+  Surface(padding: 10, spacing: 0, radius: 8, border: false, background: "#231518") {
+    HStack(spacing: 10, align_items: center) {
+      Grow(1) {
+        VStack(spacing: 2) {
+          Text(title, size: 13).weight(medium)
+          If(subtitle != "") { Caption("{subtitle}") }
+        }
+      }
+      Button("{btn_label}", action: on_press, tone: destructive, size: small)
+    }
+  }
+}

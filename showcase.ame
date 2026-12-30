@@ -1,0 +1,288 @@
+app AmeKitShowcase {
+  window {
+    title: "AmeKit UI Components Showcase"
+    size: 1040, 880
+    min_size: 480, 360
+  }
+  theme {
+    mode: dark;
+    background: "#0d1116";
+    surface: "#1a1e25";
+    surface_border: "#252a33";
+    text: "#e6e8ec";
+    secondary_text: "#9ba1a9";
+    placeholder_text: "#6d6f75";
+    input_background: "#161a20";
+    input_border: "#2a2f38";
+    accent: "#6d6f75";
+    panel_radius: 10;
+    control_radius: 6;
+    input_radius: 6;
+    body_font_size: 13;
+    title_font_size: 16;
+    caption_font_size: 11;
+  }
+
+  bind search_q: String = "";
+  bind knob_gain: Float = 0.5;
+  bind tuned_val: Float = 2.4;
+  bind snap_mode: String = "beat";
+  bind note_guard: Bool = true;
+  bind step_count: Float = 4.0;
+  bind tab_active: String = "first";
+  bind unit_amt: Float = 1.0;
+  bind unit_kind: String = "x";
+  bind accent_tint: String = "#20242a";
+  bind notepad: String = "ミックスノート";
+  bind page_now: Int = 2;
+  bind page_total: Int = 9;
+  bind path_val: String = "~/Movies/output.mp4";
+  bind breadcrumb_nested: Bool = true;
+  bind slider_val: Float = 62.0;
+  bind toggle_hw: Bool = true;
+  bind tab_first: Bool = true;
+  bind is_playing: Bool = false;
+  bind split_wipe: Bool = false;
+  bind zoom_pct: Float = 100.0;
+  bind acc_open: Bool = true;
+  bind fade_alpha: Float = 1.0;
+
+  // Host action names passed into AmeKit components' `on_*: Action`
+  // parameters (AmeUI REQ-632). Each instance may pass a different action.
+  action amekit_unified_search_change {
+    search_q = search_q;
+  }
+  action amekit_unified_search_shortcut;
+  action amekit_pill_action_press;
+  action amekit_path_picker_change;
+  action amekit_path_picker_browse;
+  action amekit_number_stepper_dec;
+  action amekit_number_stepper_inc;
+  action amekit_icon_slider_change {
+    slider_val = slider_val;
+  }
+  action amekit_toggle_change {
+    toggle_hw = !toggle_hw;
+  }
+  action amekit_unit_slider_change {
+    slider_val = slider_val;
+  }
+  action amekit_read_only_copy;
+  action amekit_danger_press;
+  action amekit_confirm_accept;
+  action amekit_confirm_dismiss;
+  action amekit_transport_prev;
+  action amekit_transport_play {
+    is_playing = !is_playing;
+  }
+  action amekit_transport_next;
+  action amekit_inspector_action;
+  action amekit_modal_close;
+  action amekit_dialog_confirm;
+  action amekit_dialog_cancel;
+  action amekit_guide_prev;
+  action amekit_guide_next;
+  action amekit_guide_close;
+  action amekit_feature_press;
+  action amekit_file_select;
+  action amekit_file_action;
+  action amekit_task_cancel;
+  action amekit_segment_first {
+    tab_first = true;
+  }
+  action amekit_segment_second {
+    tab_first = false;
+  }
+  action amekit_breadcrumb_up {
+    breadcrumb_nested = false;
+  }
+  action amekit_topbar_back;
+  action amekit_topbar_home;
+  action amekit_topbar_primary;
+  action amekit_sidebar_press;
+  action amekit_sidebar_press_project;
+  action amekit_empty_cta;
+  action amekit_zoom_out {
+    zoom_pct = zoom_pct - 10.0;
+  }
+  action amekit_zoom_in {
+    zoom_pct = zoom_pct + 10.0;
+  }
+  action amekit_zoom_fit {
+    zoom_pct = 100.0;
+  }
+  action amekit_split_toggle {
+    split_wipe = !split_wipe;
+  }
+  action amekit_acc_toggle {
+    acc_open = !acc_open;
+  }
+  action amekit_knob_change { }
+  action amekit_knob_alt { }
+  action amekit_tuned_change { }
+  action amekit_switch_change { }
+  action amekit_step_change { }
+  action amekit_snap_change { }
+  action amekit_tab_change {
+    if tab_active == "first" {
+      tab_active = "second";
+    } else {
+      tab_active = "first";
+    }
+  }
+  action amekit_unit_value_change { }
+  action amekit_unit_kind_change { }
+  action amekit_note_change { }
+  action amekit_page_change { }
+
+  import "components/inputs.ame";
+  import "components/forms.ame";
+  import "components/layout.ame";
+  import "components/data.ame";
+  import "components/workspace.ame";
+  import "components/cards.ame";
+  import "components/navigation.ame";
+  import "components/feedback.ame";
+  import "components/media.ame";
+  import "components/overlays.ame";
+  import "components/studio.ame";
+  import "components/mobile.ame";
+  import "components/motion.ame";
+  import "components/patterns.ame";
+  import "components/creative.ame";
+
+  view {
+    ScrollView(860) {
+      Padding(16) {
+        VStack(spacing: 14) {
+          HStack(spacing: 10, align_items: center) {
+            Text("AmeKit Component Catalog", size: 16).weight(medium)
+            Spacer
+            TimecodeBadge(timecode: "00:04:12", fps_text: "60 FPS")
+            StatusBadge(label: "Ready")
+            KbdCap(keys: "Ctrl+K")
+          }
+
+          SectionDivider()
+
+          UnifiedSearchBar(query: search_q, shortcut: "Ctrl+K", on_change: amekit_unified_search_change, on_shortcut: amekit_unified_search_shortcut)
+          IconSliderPill(value: slider_val, on_change: amekit_icon_slider_change)
+
+          HStack(spacing: 12, align_items: center) {
+            SegmentedBar(first_active: tab_first, first_label: "リスト", second_label: "グリッド", on_first: amekit_segment_first, on_second: amekit_segment_second)
+            ZoomControlStrip(zoom_text: "100%", on_zoom_out: amekit_zoom_out, on_zoom_in: amekit_zoom_in, on_zoom_fit: amekit_zoom_fit)
+            Spacer
+            PillActionButton(label: "プロジェクトを作成", on_press: amekit_pill_action_press)
+          }
+
+          BreadcrumbBar(root_label: "プロジェクト素材", current_label: "4K_Cuts", has_parent: breadcrumb_nested, on_up: amekit_breadcrumb_up)
+          PathPickerRow(path: path_val, btn_label: "参照…", on_change: amekit_path_picker_change, on_browse: amekit_path_picker_browse)
+
+          LabeledDivider(label: "フォーム・設定")
+
+          ToggleRow(label: "ハードウェアデコード", subtitle: "VideoToolbox / NVDEC を優先使用", checked: toggle_hw, on_change: amekit_toggle_change)
+          UnitSliderRow(label: "ブラー半径", value: slider_val, unit_text: "px", on_change: amekit_unit_slider_change)
+          ReadOnlyCopyRow(label: "出力パス", value_text: path_val, on_copy: amekit_read_only_copy)
+          DangerActionRow(title: "キャッシュを初期化", subtitle: "プレビューキャッシュをすべて削除します", btn_label: "削除", on_press: amekit_danger_press)
+
+          LabeledDivider(label: "カード・統計・インスペクター")
+
+          HStack(spacing: 12) {
+            Grow(1) { StatMetricCard(label: "レンダー時間", value_text: "1.42s", badge_text: "GPU") }
+            Grow(1) { StatMetricCard(label: "RAM キャッシュ", value_text: "3.2 GB", badge_text: "16 GB 上限") }
+            Grow(1) { FeatureActionCard(title: "新規プロジェクト", subtitle: "1080p60 で開始", cta_label: "作成", on_press: amekit_feature_press) }
+          }
+
+          StepProgressHeader(step_badge: "1 / 4", title: "ガイドツアー", progress_pct: 25)
+          SplitPreviewHeader(title: "プレビュー比較", split_active: split_wipe, on_toggle: amekit_split_toggle)
+          AccentHeader(title: "Emitter")
+          InspectorCardHeader(title: "エフェクト", action_label: "+ 追加", on_action: amekit_inspector_action)
+          NumberStepperRow(label: "ズーム", value_text: "100%", on_dec: amekit_number_stepper_dec, on_inc: amekit_number_stepper_inc)
+          KeyValueRow(key_label: "解像度", val_text: "1920 × 1080 · 60 fps")
+          ShortcutHintRow(action_name: "再生位置で分割", keys: "Ctrl+Shift+D")
+
+          InlineBanner(message: "プレビューキャッシュが有効です")
+          ConfirmBar(prompt: "既存ファイルを上書きしますか？", confirm_label: "上書き", cancel_label: "戻る", on_accept: amekit_confirm_accept, on_dismiss: amekit_confirm_dismiss)
+
+          HStack(spacing: 12) {
+            Grow(1) { MediaTransportRow(playing: is_playing, status_text: "再生停止中", on_prev: amekit_transport_prev, on_play_pause: amekit_transport_play, on_next: amekit_transport_next) }
+            Grow(1) { EmptyStateCard(title: "素材がありません", subtitle: "ファイルをドロップして開始", cta_label: "読み込む", on_cta: amekit_empty_cta) }
+          }
+
+          HStack(spacing: 12) {
+            Grow(1) { ConfirmDialogCard(title: "上書き確認", message: "既存の動画を上書きしますか？", confirm_label: "上書き", cancel_label: "戻る", on_confirm: amekit_dialog_confirm, on_cancel: amekit_dialog_cancel) }
+            Grow(1) { GuideTourCard(step_badge: "1 / 4", title: "VFX ガイド", body: "右パネルのスライダーを動かしてみましょう。", on_close: amekit_guide_close, on_prev: amekit_guide_prev, on_next: amekit_guide_next) }
+          }
+
+          LabeledDivider(label: "スタジオ・コントロール")
+
+          MacroKnobRow(label: "ドライブ", value_text: "0.50", gain: knob_gain, on_change: amekit_knob_change)
+          MacroKnobRow(label: "エアー", value_text: "0.50", gain: knob_gain, on_change: amekit_knob_alt)
+          TunedValueRow(label: "リリース", value_text: "2.40 x", value: tuned_val, unit_text: "x", on_change: amekit_tuned_change)
+          SwitchSettingRow(label: "ノートガード", subtitle: "誤入力を保持します", enabled: note_guard, on_change: amekit_switch_change)
+          StepAmountRow(label: "ベロシティ段階", count: step_count, on_change: amekit_step_change)
+          SnapSelectBar(snap: snap_mode, on_change: amekit_snap_change)
+          UnitAmountRow(label: "量", value: unit_amt, unit: unit_kind, on_value: amekit_unit_value_change, on_unit: amekit_unit_kind_change)
+          TabbedPaneCard(first_title: "ミックス", second_title: "マスター", active: tab_active, on_change: amekit_tab_change) {
+            Text("このペインはホストから渡した slot 内容です", size: 12)
+          }
+          TintSwatchCard(title: "アクセントティント", tint: accent_tint)
+          NotePadCard(title: "セッションメモ", notes: notepad, on_change: amekit_note_change)
+          PageNavFooter(page: page_now, total: page_total, on_change: amekit_page_change)
+          HairlineDivider()
+
+          LabeledDivider(label: "データ・ワークスペース")
+          AppTopBarShell(app_title: "AmeKit App", primary_label: "書き出し", on_home: amekit_topbar_home, on_primary: amekit_topbar_primary)
+          HStack(spacing: 12) {
+            Grow(1) {
+              VStack(spacing: 6) {
+                SidebarNavItem(label: "ホーム", active: true, on_press: amekit_sidebar_press)
+                SidebarNavItem(label: "プロジェクト", active: false, on_press: amekit_sidebar_press_project)
+              }
+            }
+            Grow(1) {
+              VStack(spacing: 6) {
+                FileAssetRow(name: "Cut_01_4K.mp4", kind_badge: "VID", detail_text: "1920×1080 · 60fps", action_label: "配置", on_select: amekit_file_select, on_action: amekit_file_action)
+                TaskProgressCard(title: "動画書き出し", status_text: "エンコード中... 62%", progress_pct: 62, is_running: true, on_cancel: amekit_task_cancel)
+                ActivityLogRow(title: "v0.3.0 リリース準備", timestamp: "2分前", detail: "AmeKit 共通部品を追加")
+                DataTableRow(primary: "project_v2.kagari", secondary: "4K · 24fps · 12レイヤー", status: "準備完了", on_press: amekit_file_select)
+                HStack(spacing: 8, align_items: center) {
+                  FilterChip(label: "映像", selected: true, on_toggle: amekit_sidebar_press)
+                  FilterChip(label: "音声", selected: false, on_toggle: amekit_sidebar_press_project)
+                }
+                SettingsCategoryRow(badge: "6", label: "一般設定", active: true, on_select: amekit_sidebar_press)
+                ToastNoticeCard(title: "保存完了", message: "プロジェクトを自動保存しました", action_label: "開く", on_action: amekit_file_action, on_dismiss: amekit_task_cancel)
+              }
+            }
+          }
+          Title("Mobile & Info View")
+          MobileTopBar(title: "モバイルプレビュー", back_label: "戻る", has_back: true, action_label: "共有", on_back: amekit_topbar_back, on_action: amekit_topbar_primary)
+          MobileSheetCard(title: "書き出しオプション", subtitle: "4K H.264 / 60fps", close_label: "閉じる", on_close: amekit_modal_close)
+          SwipeActionRow(title: "Take_04_Final.mov", subtitle: "240 MB · 14秒", action_label: "削除", on_tap: amekit_file_select, on_action: amekit_danger_press)
+          DrawerNavItem(label: "メディアライブラリ", badge: "12", active: true, on_tap: amekit_sidebar_press)
+          MobileBottomBar(first_label: "編集", second_label: "素材", third_label: "設定", active_index: 0, on_first: amekit_segment_first, on_second: amekit_segment_second, on_third: amekit_topbar_home)
+          InfoHintStrip(hint_text: "クリップを選択して分割するにはショートカットを使用", shortcut: "Ctrl+Shift+D")
+          Title("Motion & Common Patterns")
+          AccordionSection(title: "高度なレンダリング設定", badge: "GPU", body_text: "Vello + Taffy による 120fps パイプラインが有効です", expanded: acc_open, on_toggle: amekit_acc_toggle)
+          SpringActionCard(title: "スプリングホバーカード", subtitle: "ease_out_back による物理フィードバック", badge_text: "SPRING", cta_label: "試す", on_press: amekit_feature_press)
+          CollapsibleTipBox(title: "ショートカットヒント", detail: "Ctrl+K でコマンドパレットを開きます", open: acc_open, on_toggle: amekit_acc_toggle)
+          AnimatedFadeBanner(title: "アニメーションバナー", message: "Float バインディング連動のスムーズなフェード遷移", alpha: fade_alpha)
+          AlertCallout(tone: "warning", title: "ディスク容量の警告", message: "キャッシュフォルダが 8GB を超えています")
+          AvatarUserRow(initials: "AK", name: "Ame Developer", role_text: "UI Architect", status_badge: "Online")
+          CommandPaletteItem(title: "タイムラインを書き出し", category: "Export", shortcut: "Cmd+E", active: true, on_run: amekit_topbar_primary)
+          CopyableCodeBox(label: "amec 計測コマンド", code_text: "amec measure showcase.ame --output summary", on_copy: amekit_read_only_copy)
+          SkeletonPlaceholderRow()
+          WizardStepRail(step_num: 2, first_label: "入力", second_label: "設定", third_label: "完了")
+          PropertyInspectorRow(label: "フレームレート", value_text: "60.0 fps", hint_text: "出力シーケンスのターゲット FPS")
+          TreeItemRow(label: "src/components", kind_tag: "DIR", expanded: true, has_children: true, on_toggle: amekit_acc_toggle)
+          Title("Creative Media & VFX Controls")
+          TimecodeMonitorBar(timecode: "00:00:12:08", resolution: "1920 × 1080", zoom: "100%", on_fit: amekit_topbar_primary)
+          NodeViewerToolbar(live_on: true, bypassed: false, on_viewer1: amekit_segment_first, on_viewer2: amekit_segment_second, on_bypass: amekit_toggle_change, on_group: amekit_feature_press, on_live: amekit_topbar_primary)
+          AudioChannelStripHeader(channel_name: "A1 BGM", db_text: "-3.5 dB", muted: false, solo: true, on_mute: amekit_toggle_change, on_solo: amekit_sidebar_press)
+          ColorScopeToolbar(mode_label: "Vectorscope (BT.709)", on_prev: amekit_segment_first, on_next: amekit_segment_second, on_reset: amekit_topbar_home)
+          AppStatusBarShell(app_name: "AmeKit App", badge_text: "GPU プレビュー", center_info: "1920 × 1080 · 60 fps", right_status: "保存済み")
+        }
+      }
+    }
+  }
+}

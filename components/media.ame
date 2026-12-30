@@ -1,0 +1,35 @@
+// Each instance receives host callbacks through its Action parameters.
+
+component ZoomControlStrip(zoom_text: String, on_zoom_out: Action, on_zoom_in: Action, on_zoom_fit: Action) {
+  Surface(padding: 3, spacing: 0, radius: 6, border: false, background: "#0d1116") {
+    HStack(spacing: 4, align_items: center) {
+      IconButton("minus", action: on_zoom_out, tone: ghost, size: small)
+      Padding(horizontal: 6, vertical: 0) { Text(zoom_text, size: 12) }
+      IconButton("add", action: on_zoom_in, tone: ghost, size: small)
+      Button("全体", action: on_zoom_fit, tone: ghost, size: small)
+    }
+  }
+}
+
+component SplitPreviewHeader(title: String, split_active: Bool, on_toggle: Action) {
+  HStack(spacing: 8, align_items: center) {
+    Text(title, size: 14).weight(medium)
+    Spacer
+    If(split_active) {
+      Button("比較ワイプ", action: on_toggle, tone: primary, size: small)
+    } else {
+      Button("比較ワイプ", action: on_toggle, tone: ghost, size: small)
+    }
+  }
+}
+
+component TimecodeBadge(timecode: String, fps_text: String) {
+  Surface(padding: 4, spacing: 0, radius: 6, border: false, background: "#1a1e25") {
+    Padding(horizontal: 6, vertical: 0) {
+      HStack(spacing: 8, align_items: center) {
+        Text(timecode, size: 12).weight(medium)
+        If(fps_text != "") { Caption("{fps_text}") }
+      }
+    }
+  }
+}

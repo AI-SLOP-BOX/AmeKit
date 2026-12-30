@@ -1,0 +1,84 @@
+// OpenCode / Linear-inspired sidebar, filter tabs, diff badge, and metadata components.
+// Each instance receives host callbacks through its Action parameters.
+
+component SidebarSectionHeader(title: String) {
+  Padding(horizontal: 8, vertical: 2) {
+    Caption("{title}")
+  }
+}
+
+component SidebarTreeRow(label: String, count_text: String, active: Bool, on_open: Action) {
+  If(active) {
+    HitArea("amekit_sidebar_active", action: on_open) {
+      Surface(padding: 7, spacing: 0, radius: 7, border: false, background: "#1a1e25") {
+        HStack(spacing: 8, align_items: center) {
+          Surface(padding: 0, spacing: 0, radius: 2, border: false, background: "#6d6f75") { Spacer }.frame(width: 2, height: 12)
+          Grow(1) { Text(label, size: 12).weight(medium) }
+          If(count_text != "") { Caption("{count_text}") }
+        }
+      }
+    }
+  } else {
+    HitArea("amekit_sidebar_item", action: on_open) {
+      Surface(padding: 7, spacing: 0, radius: 7, border: false, background: "#0d1116") {
+        HStack(spacing: 8, align_items: center) {
+          Spacer.frame(width: 2, height: 12)
+          Grow(1) { Caption("{label}") }
+          If(count_text != "") { Caption("{count_text}") }
+        }
+      }
+    }
+  }
+}
+
+component FilterTabStrip(active_idx: Int, first: String, second: String, third: String, on_first: Action, on_second: Action, on_third: Action) {
+  Surface(padding: 3, spacing: 0, radius: 8, border: false, background: "#1a1e25") {
+    HStack(spacing: 2, align_items: center) {
+      If(active_idx == 0) {
+        Button("{first}", action: on_first, tone: secondary, size: small)
+      } else {
+        Button("{first}", action: on_first, tone: ghost, size: small)
+      }
+      If(active_idx == 1) {
+        Button("{second}", action: on_second, tone: secondary, size: small)
+      } else {
+        Button("{second}", action: on_second, tone: ghost, size: small)
+      }
+      If(active_idx == 2) {
+        Button("{third}", action: on_third, tone: secondary, size: small)
+      } else {
+        Button("{third}", action: on_third, tone: ghost, size: small)
+      }
+    }
+  }
+}
+
+component DiffSummaryPill(added: String, removed: String) {
+  Surface(padding: 4, spacing: 0, radius: 6, border: false, background: "#1a1e25") {
+    Padding(horizontal: 6, vertical: 0) {
+      HStack(spacing: 8, align_items: center) {
+        Text(added, size: 11).weight(medium)
+        Caption("{removed}")
+      }
+    }
+  }
+}
+
+component InlineKeyValueCard(k1: String, v1: String, k2: String, v2: String) {
+  Surface(padding: 12, spacing: 8, radius: 10, border: false, background: "#1a1e25") {
+    HStack(spacing: 16, align_items: center) {
+      Grow(1) {
+        VStack(spacing: 2) {
+          Caption("{k1}")
+          Text(v1, size: 13).weight(medium)
+        }
+      }
+      Grow(1) {
+        VStack(spacing: 2) {
+          Caption("{k2}")
+          Text(v2, size: 13).weight(medium)
+        }
+      }
+    }
+  }
+}
