@@ -11,9 +11,9 @@ app AmeKitLibraryShowcase {
     surface_border: "#252a33";
     text: "#e6e8ec";
     secondary_text: "#9ba1a9";
-    placeholder_text: "#6d6f75";
+    placeholder_text: "#82858f";
     input_background: "#161a20";
-    input_border: "#2a2f38";
+    input_border: "#53565c";
     accent: "#6d6f75";
     panel_radius: 10;
     control_radius: 6;

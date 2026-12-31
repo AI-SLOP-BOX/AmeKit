@@ -46,9 +46,9 @@ component StatusHeaderBar(app_name: String, workspace: String, title: String, to
   Surface(padding: 8, spacing: 0, radius: 8, border: false, background: "#0d1116") {
     HStack(spacing: 8, align_items: center) {
       Text(app_name, size: 12).weight(medium)
-      Caption("/")
+      Text("/", size: 11)
       Caption("{workspace}")
-      Caption("/")
+      Text("/", size: 11)
       Grow(1) { Text(title, size: 12).weight(medium) }
       ContextTokenPill(used_text: token_text)
     }
