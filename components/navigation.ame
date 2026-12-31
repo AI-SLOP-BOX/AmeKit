@@ -18,7 +18,7 @@ component BreadcrumbBar(root_label: String, current_label: String, has_parent: B
   If(has_parent) {
     HStack(spacing: 4, align_items: center) {
       Button("{root_label}", action: on_up, icon: "arrow_up", tone: ghost, size: small)
-      Caption("›")
+      Text("›", size: 13)
       Text(current_label, size: 13).weight(medium)
       Spacer
     }

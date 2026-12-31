@@ -9,7 +9,7 @@ component TimecodeMonitorBar(timecode: String, resolution: String, zoom: String,
         Text(timecode, size: 12).weight(medium)
       }
       Caption("{resolution}")
-      Caption("·")
+      Text("·", size: 11)
       Caption("{zoom}")
       Spacer
       Button("Fit", action: on_fit, tone: ghost, size: small)

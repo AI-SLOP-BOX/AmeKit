@@ -1,7 +1,7 @@
 component AccentHeader(title: String) {
   Surface(padding: 4, spacing: 0, radius: 4, border: false, background: "#1a1e25") {
     HStack(spacing: 8, align_items: center) {
-      Surface(padding: 0, spacing: 0, radius: 2, border: false, background: "#5aa0e8") { Spacer }.frame(width: 3, height: 18)
+      Surface(padding: 0, spacing: 0, radius: 2, border: false, background: "#6d6f75") { Spacer }.frame(width: 3, height: 18)
       Padding(horizontal: 2, vertical: 2) {
         Text(title, size: 13).weight(medium)
       }

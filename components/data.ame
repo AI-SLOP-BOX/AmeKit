@@ -37,7 +37,7 @@ component ActivityLogRow(title: String, timestamp: String, detail: String) {
   Surface(padding: 8, spacing: 0, radius: 6, border: false, background: "#1a1e25") {
     VStack(spacing: 3) {
       HStack(spacing: 8, align_items: center) {
-        Surface(padding: 0, spacing: 0, radius: 4, border: false, background: "#5aa0e8") { Spacer }.frame(width: 6, height: 6)
+        Surface(padding: 0, spacing: 0, radius: 4, border: false, background: "#6d6f75") { Spacer }.frame(width: 6, height: 6)
         Text(title, size: 12).weight(medium)
         Spacer
         Caption("{timestamp}")

@@ -23,7 +23,7 @@ component AppStatusBarShell(app_name: String, badge_text: String, center_info: S
     Surface(padding: 5, spacing: 0, radius: 0, border: false, background: "#0d1116") {
       HStack(spacing: 10, align_items: center) {
         HStack(spacing: 6, align_items: center) {
-          Surface(padding: 0, spacing: 0, radius: 4, border: false, background: "#5aa0e8") { Spacer }.frame(width: 7, height: 7)
+          Surface(padding: 0, spacing: 0, radius: 4, border: false, background: "#6d6f75") { Spacer }.frame(width: 7, height: 7)
           Text(app_name, size: 12).weight(medium)
         }
         If(badge_text != "") {

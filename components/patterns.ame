@@ -113,9 +113,9 @@ component WizardStepRail(step_num: Int, first_label: String, second_label: Strin
   Surface(padding: 10, spacing: 8, radius: 10, border: false, background: "#1a1e25") {
     HStack(spacing: 10, align_items: center) {
       If(step_num >= 1) { Badge("1. {first_label}", tone: primary) } else { Badge("1. {first_label}", tone: neutral) }
-      Caption("›")
+      Text("›", size: 11)
       If(step_num >= 2) { Badge("2. {second_label}", tone: primary) } else { Badge("2. {second_label}", tone: neutral) }
-      Caption("›")
+      Text("›", size: 11)
       If(step_num >= 3) { Badge("3. {third_label}", tone: primary) } else { Badge("3. {third_label}", tone: neutral) }
     }
   }
